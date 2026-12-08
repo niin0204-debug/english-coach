@@ -689,6 +689,30 @@
   }
   .hl-word:hover { background: #fde68a; }
 
+  .tap-word {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 0 1px;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  .tap-word:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .tap-word.tapped {
+    background: var(--accent);
+    color: #fff;
+  }
+  .reader-title .tap-word:hover {
+    background: var(--accent-soft);
+  }
+  .pop-cambridge {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+
+
   /* Word Popover Modal */
   .popover-backdrop {
     position: fixed;
@@ -1108,9 +1132,10 @@
     <div class="reader-toolbar">
       <div>
         <h2 class="reader-title">Taiwan's opposition fends off Beijing critic to hold Taipei mayoralty</h2>
-        <p class="reader-sub">點擊黃色底線的重點單字或片語可即時查看解釋與發音；按「跟讀」可帶入發音教練練習。</p>
+        <p class="reader-sub">文章裡的「每一個英文字」都可以直接點擊發音與查中文！黃色底線為重點單字／片語，點「帶入跟讀」可練整段口說。</p>
       </div>
       <div class="reader-actions">
+        <button id="btn-toggle-autospeak" class="btn-outline active" type="button">🔊 點字自動發音</button>
         <button id="btn-toggle-zh" class="btn-outline active" type="button">顯示中文翻譯</button>
         <button id="btn-play-all" class="btn-outline" type="button">▶ 連續朗讀全文</button>
         <button id="btn-stop-all" class="btn-outline" type="button" hidden>⏹ 停止朗讀</button>
@@ -1155,8 +1180,10 @@
     <div id="pop-zh" class="pop-zh"></div>
     <div id="pop-morph" class="pop-morph"></div>
     <div class="popover-actions">
-      <button id="pop-hear" class="btn-outline" type="button">🔊 聽發音</button>
-      <button id="pop-practice" class="btn-outline active" type="button">🎙️ 去發音教練練習</button>
+      <button id="pop-hear" class="btn-outline" type="button">🔊 活潑唸</button>
+      <button id="pop-rhythm" class="btn-outline" type="button">🥁 慢→快</button>
+      <button id="pop-practice" class="btn-outline active" type="button">🎙️ 帶入教練練</button>
+      <a id="pop-dict" class="btn-outline pop-cambridge" target="_blank" rel="noopener" href="#">📖 劍橋字典</a>
       <button id="pop-close" class="btn-outline" type="button">關閉</button>
     </div>
   </div>
@@ -1664,6 +1691,7 @@
   ];
 
   const ALL_ITEMS = [...VOCAB, ...PHRASES];
+  const WORD_GLOSS = {"a":["art.","一個"],"about":["prep.","關於；大約"],"across":["prep.","遍及、橫跨（全台各地）"],"activist":["n.","社會運動人士、倡議者"],"added":["v.","補充說（add 的過去式）"],"affairs":["n.","事務（Taiwan Affairs Office 國台辦）"],"affordable":["adj.","負擔得起的、平價的（affordable housing 可負擔住宅）"],"against":["prep.","對抗；在……背景下（against a backdrop of）"],"ago":["adv.","以前（four years ago 四年前）"],"ahead":["adv.","在……之前、提前（ahead of）"],"ai":["n.","人工智慧（Artificial Intelligence）"],"also":["adv.","也、亦"],"although":["conj.","雖然、儘管（不可與 but 連用）"],"an":["art.","一個（母音開頭名詞前）"],"analyst":["n.","分析師"],"and":["conj.","和、與、而且"],"appeared":["v.","似乎、看起來像是（appear 的過去式）"],"approach":["n.","方法、策略、做法"],"are":["v.","是（be 動詞複數現在式）"],"areas":["n.","地區、區域（area 複數）"],"as":["prep. / conj.","作為；如同（seen as 被視為）"],"asia":["n.","亞洲（Northeast Asia 東北亞）"],"associate":["adj.","副的（associate professor 副教授）"],"at":["prep.","在（時間、地點或活動現場）"],"backdrop":["n.","背景、背景布幕（against a backdrop of 在……背景下）"],"bbc":["n.","英國廣播公司（British Broadcasting Corporation）"],"be":["v.","是、成為（原形）"],"beating":["v.","擊敗、打敗（beat 的現在分詞）"],"been":["v.","是、曾經（be 的過去分詞）"],"beijing":["n.","北京（新聞常用來代指中國中央政府）"],"bread-and-butter":["adj.","民生的、切身生計的（bread-and-butter issues 民生議題）"],"but":["conj.","但是、然而"],"by":["prep.","被、由；藉由"],"called":["v.","稱作；呼籲（call on 呼籲）"],"campaign":["n.","競選活動、運動（字母 g 不發音）"],"cannot":["aux.","不能、無法"],"carry":["v.","承載、延續（carry forward 發揚延續）"],"ccp":["n.","中國共產黨（Chinese Communist Party）"],"central":["adj.","中部的、中央的（central city 中部城市）"],"challenge":["n.","挑戰、強勁競爭"],"challenging":["adj.","充滿挑戰的、嚴峻的"],"chances":["n.","機會、勝算（chance 複數）"],"changes":["v. / n.","變化、改變"],"chiang":["n.","蔣（蔣萬安 Chiang Wan-an）"],"children's":["n.","兒童的（children 所有格）"],"china":["n.","中國"],"china's":["n.","中國的"],"chinese":["adj. / n.","中國的；中文"],"ching-te":["n.","清德（賴清德 Lai Ching-te）"],"ching-te's":["n.","清德的"],"city":["n.","城市、市政府"],"civil":["adj.","公民的、民防的（civil defence 民防）"],"claims":["v.","宣稱、主張（claim 第三人稱單數）"],"closely":["adv.","密切地、仔細地（closely monitor 密切觀察）"],"closer":["adj.","更緊密的、更近的（close 比較級）"],"clothing":["n.","衣物、服裝（不可數名詞）"],"coming":["adj.","即將到來的（in the coming months 未來幾個月）"],"communist":["adj. / n.","共產主義的；共產黨"],"conceding":["v.","承認（敗選）、讓步（concede 現在分詞）"],"considerable":["adj.","相當大的、可觀的（considerable challenge 強勁挑戰）"],"considered":["v.","被認為、被視為（consider 過去分詞）"],"contender":["n.","競爭者、熱門角逐者"],"council":["n.","委員會、議會（Mainland Affairs Council 陸委會）"],"courage":["n.","勇氣"],"crisis":["n.","危機（International Crisis Group 國際危機組織）"],"critic":["n.","批評者、評論家"],"crucial":["adj.","關鍵的、至關重要的"],"danger":["n.","危險、威脅"],"dealing":["v.","應對、處理（deal with）"],"decades":["n.","數十年（decade 複數，一 decade = 10 年）"],"decline":["v. / n.","消退、衰退、下降"],"deepfakes":["n.","深偽影片（AI 合成假影片）"],"defeat":["n.","失敗、敗選（conceding defeat 承認敗選）"],"defeated":["v.","被擊敗、落敗（defeat 過去分詞）"],"defence":["n.","防衛、民防（英式拼法；美式 defense）"],"democracy":["n.","民主、民主制度"],"democratic":["adj.","民主的（Democratic Progressive Party 民進黨）"],"democratically":["adv.","透過民主方式地（democratically elected 民選的）"],"determine":["v.","決定、判斷"],"dignity":["n.","尊嚴（equal dignity 對等尊嚴）"],"division":["n.","分裂、對立"],"dodged":["v.","躲過、閃避（dodge 過去分詞）"],"does":["aux.","的確、確實（肯定句強調助動詞）"],"dpp":["n.","民主進步黨（Democratic Progressive Party）"],"dpp's":["n.","民進黨的"],"drugs":["n.","毒品；藥物"],"due":["adj.","預定於……舉行的（due in early 2028）"],"early":["adj. / adv.","初期、早些時候（early 2028 2028 年初）"],"eight":["num.","八"],"elected":["adj. / v.","經選舉產生的、民選的"],"election":["n.","選舉"],"elections":["n.","選舉（複數）"],"elsewhere":["adv.","在其他地方"],"encircles":["v.","包圍、環繞（encircle 第三人稱單數）"],"endorse":["v.","肯定、背書、支持"],"engage":["v.","互動往來、展開對話（engage with）"],"equal":["adj.","平等的、對等的"],"event":["n.","活動、場合（campaign event 競選活動）"],"exacerbating":["v.","加劇、使惡化（exacerbate 動名詞）"],"expected":["v. / adj.","預期的、被預料的（widely expected to 普遍預料將）"],"fail":["v.","失敗"],"false":["adj.","不實的、虛假的（false claims 不實言論）"],"favours":["v.","偏好、主張支持（英式拼法；美式 favors）"],"fended":["v.","擊退、抵擋（fend off 過去式）"],"fends":["v.","擊退、抵擋（fend off 第三人稱單數）"],"fighter":["n.","戰鬥機（fighter jets 戰機）"],"first":["adj. / num.","第一的、首份的"],"focus":["n. / v.","焦點；聚焦"],"focused":["adj. / v.","聚焦於……的（focused on）"],"for":["prep.","為了；持續（一段時間）；針對"],"former":["adj.","前任的、以前的"],"forward":["adv.","向前（carry forward 延續推進）"],"found":["v.","發現、查明（find 過去式）"],"four":["num.","四"],"from":["prep.","從、來自"],"gauge":["n.","風向球、衡量指標（發音 /ɡeɪdʒ/）"],"government":["n.","政府"],"government's":["n.","政府的"],"group":["n.","組織、團體"],"had":["aux. / v.","已經（過去完成式助動詞）；擁有"],"hand":["v.","交棒、移交（hand ... to 交給）"],"has":["aux. / v.","已經（現在完成式）；擁有"],"have":["aux. / v.","已經；必須（have to）；擁有"],"having":["v.","讓、使……（having Taipei run by...）"],"he":["pron.","他"],"held":["v.","守住、保住；握有（hold 過去式／過去分詞）"],"her":["pron.","她的"],"his":["pron.","他的"],"historical":["adj.","歷史的（historical trend 歷史大勢）"],"historically":["adv.","歷史上、向來"],"hold":["v.","保住、守住（席次）"],"housing":["n.","住宅、居住問題（affordable housing 可負擔住宅）"],"how":["adv.","如何、怎樣（no matter how 無論如何）"],"however":["adv.","然而、不過"],"impact":["v. / n.","影響、衝擊"],"in":["prep.","在……之內；於（時間／地點）"],"inability":["n.","無力、未能做到（in- 否定 + ability 能力）"],"including":["prep.","包括、包含"],"incumbent":["adj. / n.","現任的；現任者"],"inevitably":["adv.","不可避免地、必然地"],"infighting":["n.","內部傾軋、內鬥"],"initial":["adj.","最初的、首次的（initial victory 首度勝選）"],"innovative":["adj.","創新的、具新意的"],"international":["adj.","國際的"],"is":["v.","是（be 動詞單數現在式）"],"island":["n.","島嶼（文中指台灣）"],"issues":["n.","議題、問題（issue 複數）"],"it":["pron.","它、這件事"],"its":["pron.","它的（所有格，無撇號）"],"jeopardise":["v.","危及、危害（英式；美式 jeopardize）"],"jets":["n.","噴射機（fighter jets 戰鬥機）"],"keenly":["adv.","密切地、熱切地（keenly watched 備受矚目）"],"key":["adj.","關鍵的、重要的"],"kmt":["n.","中國國民黨（Kuomintang）"],"kuomintang":["n.","中國國民黨"],"lai":["n.","賴（賴清德 Lai Ching-te）"],"landscape":["n.","局勢、版圖（political landscape 政局）"],"leader":["n.","領袖、黨主席"],"leading":["adj.","領先的、熱門的（leading contender 熱門人選）"],"lev":["n.","南樂（Lev Nachman，台大政治系副教授）"],"leveraged":["v.","善用、槓桿運用（leverage 過去式）"],"local":["adj.","地方的、在地的（local elections 地方選舉）"],"losses":["n.","挫敗、損失、敗仗（loss 複數）"],"lost":["v.","落敗、輸掉（lose 過去式）"],"lu":["n.","盧（盧秀燕 Lu Shiow-yen）"],"lu's":["n.","盧秀燕的"],"main":["adj.","主要的"],"mainland":["n. / adj.","大陸（Mainland Affairs Council 陸委會）"],"major":["adj.","重大的、主要的"],"majority":["n.","多數、勝選差距（silent majority 沉默多數）"],"matter":["v. / n.","要緊（no matter how 無論如何）"],"maximum":["n. / adj.","上限、最多"],"mayor":["n.","市長"],"mayoral":["adj.","市長的（mayoral seats 市長席次）"],"mayoralty":["n.","市長職位、市長寶座"],"media":["n.","媒體（social media 社群媒體）"],"military":["adj.","軍事的（military pressure 軍事施壓）"],"monitor":["v.","密切觀察、監測"],"months":["n.","數個月（month 複數）"],"more":["adv. / adj.","超過、更多（more than 超過）"],"motherland":["n.","祖國"],"mount":["v.","發起、展開（mount a campaign 發起選戰）"],"much-reduced":["adj.","大幅縮小的"],"must":["aux.","必須、必然"],"nachman":["n.","南樂（Lev Nachman）"],"national":["adj.","國立的、國家的（National Taiwan University 台灣大學）"],"nearly":["adv.","將近、幾乎"],"need":["v.","需要"],"nightmare":["n.","惡夢（worst nightmare 最糟的惡夢）"],"no":["det.","沒有、無（no preconditions 不設前提）"],"noise":["n.","噪音、政治口水（political noise）"],"nomination":["n.","提名（總統候選人提名）"],"northeast":["adj. / n.","東北部的（Northeast Asia 東北亞）"],"not":["adv.","不、沒有"],"of":["prep.","……的"],"off":["adv. / prep.","離開、擋開（fend off 擊退）"],"office":["n.","公職、任期（in office 在任）；辦公室"],"on":["prep.","在（星期幾／特定日期）；關於"],"opposition":["n.","在野黨、反對派"],"or":["conj.","或者"],"others":["pron.","其他（影片／人）"],"out":["adv.","出、向外（take the wind out of ...）"],"outcome":["n.","結果、結局"],"outgoing":["adj.","即將卸任的（outgoing mayor 即將卸任的市長）"],"own":["adj.","自己的"],"party":["n.","政黨"],"party's":["n.","政黨的"],"performance":["n.","表現、施政績效"],"persistent":["adj.","持續不斷的"],"picture":["n.","局勢、全貌（challenging picture 嚴峻局勢）"],"place":["n.","地點（take place 舉行、發生）"],"policy":["n.","政策"],"political":["adj.","政治的"],"politicians":["n.","政治人物（politician 複數）"],"position":["n.","職位、立場"],"posted":["v.","錄得、遭遇（新聞常用語，指公布／出現某結果）"],"power":["n.","權力（power struggle 權力角力）"],"practical":["adj.","務實的、實際的"],"preconditions":["n.","先決條件、前提（precondition 複數）"],"president":["n.","總統"],"presidential":["adj.","總統的（presidential elections 總統大選）"],"pressure":["n.","壓力、施壓"],"problems":["n.","問題（problem 複數）"],"professor":["n.","教授（associate professor 副教授）"],"progressive":["adj.","進步的（Democratic Progressive Party 民進黨）"],"prosperity":["n.","繁榮、興盛"],"public":["adj.","公共的、大眾的（public transport 大眾運輸）"],"puma":["n.","沈伯洋的英文名（Puma Shen）"],"race":["n.","選戰、競逐"],"rather":["adv.","而非、寧願（rather than 而不是）"],"re-election":["n.","連任、再次當選"],"recalibrate":["v.","重新校準、重新調整策略"],"reduced":["adj.","縮減的、減少的"],"refuses":["v.","拒絕（refuse 第三人稱單數）"],"repeatedly":["adv.","一再地、屢次"],"residents":["n.","市民、居民（resident 複數）"],"results":["n.","選舉結果（result 複數）"],"reunified":["v.","統一（reunify 過去分詞）"],"ridicule":["v.","嘲笑、奚落"],"role":["n.","角色、職位"],"routinely":["adv.","經常性地、例行性地"],"ruling":["adj.","執政的（ruling party 執政黨）"],"run":["v.","經營／執政；參選（run for 參選）"],"run-up":["n.","前夕、籌備期間（in the run-up to）"],"said":["v.","說、表示（say 過去式）"],"sails":["n.","船帆（take the wind out of one's sails 挫其銳氣）"],"sanctions":["n.","制裁（under sanctions 遭到制裁）"],"saturday":["n.","星期六"],"seats":["n.","席次（seat 複數）"],"second":["adj. / num.","第二的（second term 第二任期）"],"securing":["v.","贏得、確保拿下（secure 動名詞）"],"seen":["v.","被視為（see 過去分詞，seen as）"],"senior":["adj.","資深的"],"separatist":["n. / adj.","分裂份子、分離主義者"],"separatists":["n.","分裂勢力、分離主義者（複數）"],"served":["v.","任職、服務（serve 過去分詞）"],"shen":["n.","沈（沈伯洋 Puma Shen）"],"shiow-yen":["n.","秀燕（盧秀燕 Lu Shiow-yen）"],"show":["v.","呈現、顯示"],"showing":["v.","顯示、讓……出現在畫面中"],"significant":["adj.","顯著的、重大的"],"silent":["adj.","沉默的（silent majority 沉默多數）"],"since":["prep. / conj.","自從……以來"],"so":["conj.","因此、所以"],"social":["adj.","社群的、社會的（social media 社群媒體）"],"solutions":["n.","解決方案（solution 複數）"],"sought":["v.","企圖、試圖（seek 的過去式）"],"speaking":["v.","致詞、講話（speak 現在分詞）"],"spirit":["n.","精神"],"spreading":["v.","散布、傳播（spread 現在分詞）"],"stability":["n.","穩定"],"statement":["n.","聲明、陳述"],"still":["adv.","仍然、還是"],"stop":["v.","阻擋、停止"],"strait":["n.","海峽（Taiwan Strait 台灣海峽）"],"strongholds":["n.","傳統票倉、大本營（stronghold 複數）"],"struggle":["n.","角力、鬥爭（power struggle 權力角力）"],"succeed":["v.","成功"],"successor":["n.","接班人、繼任者"],"support":["n. / v.","支持、支持度"],"taichung":["n.","台中"],"taipei":["n.","台北"],"taipei's":["n.","台北的"],"taiwan":["n.","台灣"],"taiwan's":["n.","台灣的"],"take":["v.","拿走；舉行（take place）"],"targeted":["v.","鎖定攻擊、作為目標（target 過去分詞）"],"tears":["n.","淚水（speaking through tears 含淚致詞）"],"term":["n.","任期（second term 第二任期）"],"territory":["n.","領土、疆域"],"than":["conj. / prep.","比；而非（rather than / more than）"],"that":["conj. / pron.","那個；引導名詞子句"],"the":["art.","這、那（定冠詞）"],"their":["pron.","他們的"],"them":["pron.","他們（受格）"],"then":["adv.","然後、進而"],"there":["adv.","存在（there will be 將會有）"],"they":["pron.","他們"],"three":["num.","三"],"through":["prep.","透過、帶著（through tears 含著淚）"],"ties":["n.","關係、紐帶（closer ties 更緊密的關係）"],"times":["n.","時候、時刻（there will be times 有時候）"],"to":["prep. / part.","向、對；不定詞標記"],"took":["v.","舉行、發生（take place 過去式）"],"toward":["prep.","對於、朝向（美式常用）"],"towards":["prep.","對於、朝向（英式常用）"],"transport":["n.","交通運輸（public transport 大眾運輸）"],"trend":["n.","趨勢、大勢"],"triumphed":["v.","大獲全勝、獲勝（triumph 過去式）"],"under":["prep.","處於……之下（under sanctions 遭制裁）"],"undermine":["v.","暗中破壞、削弱、抹黑"],"underscores":["v.","突顯、強調（underscore 第三人稱單數）"],"university":["n.","大學"],"upset":["n.","爆冷、意外結果"],"used":["v.","使用、運用（use 過去分詞）"],"using":["v.","使用、吸食（use 現在分詞）"],"verify":["v. / n.","查核、驗證（BBC Verify 事實查核團隊）"],"victory":["n.","勝利"],"videos":["n.","影片（video 複數）"],"views":["v.","視為、看待（view 第三人稱單數）"],"vote":["n. / v.","選票、投票"],"wan-an":["n.","萬安（蔣萬安 Chiang Wan-an）"],"wanted":["v.","渴望、想要（want 過去式）"],"warships":["n.","軍艦（warship 複數）"],"was":["v.","是（is / am 過去式）"],"watched":["v. / adj.","受關注的（keenly watched 備受矚目）"],"we":["pron.","我們"],"well":["adv.","也、同樣（as well as 以及／還）"],"were":["v.","是（are 過去式）"],"when":["conj.","當……的時候"],"whether":["conj.","是否"],"which":["pron.","（關係代名詞）指代前文事物"],"while":["conj.","而、同時（表示對比）"],"who":["pron.","（關係代名詞）指代前文人物"],"whose":["pron.","（所有格關代）其……的、該城市的……"],"widely":["adv.","普遍地、廣泛地"],"will":["aux.","將、將會"],"william":["n.","威廉（分析師 William Yang 楊威廉）"],"wind":["n.","風（唸 /wɪnd/；take the wind out of sails）"],"winning":["v.","贏得、勝選（win 現在分詞／動名詞）"],"with":["prep.","與、帶著；引導附帶狀況"],"won":["v.","贏得（win 過去式）"],"worst":["adj.","最糟的（bad 最高級）"],"would":["aux.","原本會（假設語氣助動詞）"],"yang":["n.","楊（分析師 William Yang 楊威廉）"],"years":["n.","年（year 複數）"]};
   const CATEGORIES = ['全部', '選舉與政局', '兩岸與外交', '輿論與攻防', '風險與變局'];
   const STORAGE_KEY = 'bbc_taipei_coach_mastered_v1';
   const GRAMMAR_KEY = 'bbc_taipei_coach_grammar_v1';
@@ -1680,6 +1708,7 @@
     selectedVoiceUri: 'auto',
     speakRunId: 0,
     showZh: true,
+    tapAutoSpeak: true,
     mastered: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')),
     isRecording: false,
     userAudioUrl: null,
@@ -2224,14 +2253,20 @@
     });
     matches.sort((a, b) => a.start - b.start);
 
+    const wrapPlainWords = (seg) =>
+      seg.replace(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g, (w) => {
+        const key = w.toLowerCase().replace(/’/g, "'");
+        return `<span class="tap-word" data-word="${key}">${w}</span>`;
+      });
+
     let out = '';
     let cursor = 0;
     matches.forEach((m) => {
-      out += text.slice(cursor, m.start);
+      out += wrapPlainWords(text.slice(cursor, m.start));
       out += `<span class="hl-word" data-id="${m.id}">${m.text}</span>`;
       cursor = m.end;
     });
-    out += text.slice(cursor);
+    out += wrapPlainWords(text.slice(cursor));
     return out;
   }
 
@@ -2287,10 +2322,43 @@
       });
     });
 
-    box.querySelectorAll('.hl-word').forEach((span) => {
+    const headlineEl = document.querySelector('.reader-title');
+    if (headlineEl && !headlineEl.dataset.annotated) {
+      headlineEl.dataset.annotated = '1';
+      headlineEl.innerHTML = annotateParagraph(headlineEl.textContent);
+    }
+
+    const readerScope = el('view-reader');
+    readerScope.querySelectorAll('.hl-word').forEach((span) => {
       span.addEventListener('click', () => {
         const item = ALL_ITEMS.find((x) => x.id === span.dataset.id);
-        if (item) openPopover(item);
+        if (item) {
+          if (state.tapAutoSpeak) speakText(item.word);
+          openPopover(item);
+        }
+      });
+    });
+
+    readerScope.querySelectorAll('.tap-word').forEach((span) => {
+      span.addEventListener('click', () => {
+        document.querySelectorAll('.tap-word.tapped').forEach((n) => n.classList.remove('tapped'));
+        span.classList.add('tapped');
+        const displayWord = span.textContent.trim();
+        const key = (span.dataset.word || displayWord.toLowerCase()).replace(/’/g, "'");
+        const entry = WORD_GLOSS[key] || WORD_GLOSS[key.replace(/'s$/, '')];
+        const wordItem = {
+          id: 'word-' + key,
+          word: displayWord,
+          ipa: '',
+          pos: entry ? entry[0] : 'word',
+          cat: '文章單字點查',
+          zh: entry ? entry[1] : '點選下方「劍橋字典」查看更多解釋',
+          morpheme: '',
+          tip: '點擊「🎙️ 帶入教練練」即可對這個字做錄音與發音辨識練習！',
+          isCustom: true,
+        };
+        if (state.tapAutoSpeak) speakText(displayWord);
+        openPopover(wordItem);
       });
     });
   }
@@ -2328,9 +2396,17 @@
   function openPopover(item) {
     activePopItem = item;
     el('pop-word').textContent = item.word;
-    el('pop-ipa').textContent = `${item.ipa}  ${item.pos}`;
+    el('pop-ipa').textContent = [item.ipa, item.pos].filter(Boolean).join('  ');
     el('pop-zh').textContent = item.zh;
-    el('pop-morph').textContent = item.morpheme ? `字根／結構：${item.morpheme}` : item.tip || '';
+    const morphEl = el('pop-morph');
+    const detailTxt = item.morpheme ? `字根／結構：${item.morpheme}` : (item.tip || '');
+    morphEl.textContent = detailTxt;
+    morphEl.hidden = !detailTxt;
+    const dictEl = el('pop-dict');
+    if (dictEl) {
+      const cleanLookup = item.word.toLowerCase().replace(/'s$/, '').replace(/[^a-z\s-]/g, '').trim().split(/\s+/)[0] || item.word;
+      dictEl.href = 'https://dictionary.cambridge.org/zht/%E8%A9%9E%E5%85%B8/%E8%8B%B1%E8%AA%9E-%E6%BC%A2%E8%AA%9E-%E7%B9%81%E9%AB%94/' + encodeURIComponent(cleanLookup);
+    }
     el('popover-backdrop').hidden = false;
   }
   function closePopover() {
@@ -2750,17 +2826,32 @@
   el('popover-backdrop').addEventListener('click', (e) => {
     if (e.target === el('popover-backdrop')) closePopover();
   });
+  el('btn-toggle-autospeak').addEventListener('click', () => {
+    state.tapAutoSpeak = !state.tapAutoSpeak;
+    el('btn-toggle-autospeak').classList.toggle('active', state.tapAutoSpeak);
+    el('btn-toggle-autospeak').textContent = state.tapAutoSpeak ? '🔊 點字自動發音' : '🔇 點字不自動唸';
+  });
   el('pop-hear').addEventListener('click', () => {
     if (activePopItem) speakText(activePopItem.word);
+  });
+  el('pop-rhythm').addEventListener('click', () => {
+    if (activePopItem) speakRhythmDrill(activePopItem.word);
   });
   el('pop-practice').addEventListener('click', () => {
     if (!activePopItem) return;
     const item = activePopItem;
     closePopover();
-    state.subtab = VOCAB.some((v) => v.id === item.id) ? 'vocab' : 'phrases';
-    if (state.subtab === 'vocab') state.cat = '全部';
-    switchMode('coach');
-    selectItem(item, true);
+    if (item.isCustom) {
+      state.customItem = item;
+      state.subtab = 'custom';
+      switchMode('coach');
+      selectItem(item, false);
+    } else {
+      state.subtab = VOCAB.some((v) => v.id === item.id) ? 'vocab' : 'phrases';
+      if (state.subtab === 'vocab') state.cat = '全部';
+      switchMode('coach');
+      selectItem(item, true);
+    }
   });
 
   // Init
