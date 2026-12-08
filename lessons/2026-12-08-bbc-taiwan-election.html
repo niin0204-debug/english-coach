@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BBC英文教練">
+<meta name="theme-color" content="#f7f6f2">
+<title>BBC 新聞英文互動教練｜台灣地方選舉精讀與發音練習</title>
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface-soft: #f1efe9;
+    --border: #e5e1d8;
+    --border-strong: #d3cdc0;
+    --text: #1c1b18;
+    --muted: #68645c;
+    --accent: #2c5282;
+    --accent-soft: #ebf3fc;
+    --accent-hover: #214068;
+    --coral: #c84b31;
+    --coral-soft: #fdf0ed;
+    --green: #227a4c;
+    --green-soft: #eaf7f0;
+    --amber: #a86812;
+    --amber-soft: #fef6e7;
+    --radius: 18px;
+    --shadow: 0 8px 28px rgba(28, 27, 24, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .appbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(247, 246, 242, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .appbar-in {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-badge {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--coral);
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 6px;
+    letter-spacing: 0.04em;
+  }
+  .brand p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .header-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill-toggle {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .pill-toggle button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .pill-toggle button.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .progress-pill {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1px solid rgba(34, 122, 76, 0.2);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  /* Main Navigation Tabs */
+  .mode-bar {
+    max-width: 1120px;
+    margin: 16px auto 0;
+    padding: 0 20px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+  }
+  .mode-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .mode-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .mode-btn.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  /* Layout */
+  main {
+    max-width: 1120px;
+    margin: 18px auto 48px;
+    padding: 0 20px;
+  }
+  .coach-grid {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 840px) {
+    .coach-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Sidebar (Demetria-inspired) */
+  .side {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .sub-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: var(--surface-soft);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .sub-tabs button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .sub-tabs button[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin: 12px 0 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .chip:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .chip.mastered::after {
+    content: "✓";
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .chip.active.mastered::after {
+    color: #bbf7d0;
+  }
+  .chips.words {
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  /* Custom form */
+  .custom-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .custom-form input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    font-size: 14px;
+    outline: none;
+    background: var(--bg);
+  }
+  .custom-form input:focus {
+    border-color: var(--accent);
+    background: #fff;
+  }
+  .custom-form button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .custom-form button:hover { background: var(--accent-hover); }
+  .hint-text { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
+
+  /* Main Practice Card (Demetria-inspired) */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px 28px 26px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+  }
+  .card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .cat-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .master-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .master-btn.is-mastered {
+    background: var(--green-soft);
+    color: var(--green);
+    border-color: rgba(34, 122, 76, 0.35);
+  }
+
+  .target {
+    font-size: clamp(28px, 4.5vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin: 8px 0 6px;
+    line-height: 1.2;
+  }
+  .ipa-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .ipa {
+    font-family: "Segoe UI", "Lucida Sans Unicode", sans-serif;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .pos-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--amber);
+    background: var(--amber-soft);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .meaning {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  /* Word root breakdown pills */
+  .morpheme-box {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    color: var(--text);
+    margin-bottom: 18px;
+    max-width: 100%;
+  }
+  .morpheme-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--surface);
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  /* Feedback Bubble */
+  .feedback {
+    display: inline-block;
+    margin: 4px auto 18px;
+    padding: 9px 16px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    max-width: 540px;
+    transition: all 0.2s ease;
+  }
+  .feedback.good { background: var(--green-soft); color: var(--green); }
+  .feedback.warn { background: var(--amber-soft); color: var(--amber); }
+  .feedback.listening { background: var(--coral-soft); color: var(--coral); }
+
+  /* Word-by-word match display */
+  .match-tokens {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .token-pill {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+  }
+  .token-pill.ok { background: var(--green-soft); color: var(--green); border-color: rgba(34, 122, 76, 0.3); }
+  .token-pill.miss { background: var(--coral-soft); color: var(--coral); border-color: rgba(200, 75, 49, 0.3); }
+
+  /* Mic Button */
+  .mic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 999px;
+    background: var(--coral);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(200, 75, 49, 0.28);
+    transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+    margin-bottom: 16px;
+  }
+  .mic:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(200, 75, 49, 0.35);
+  }
+  .mic.recording {
+    background: #a32613;
+    animation: pulse 1.2s infinite;
+  }
+  .mic:disabled { opacity: 0.5; cursor: not-allowed; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(200, 75, 49, 0.5); }
+    70% { box-shadow: 0 0 0 14px rgba(200, 75, 49, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(200, 75, 49, 0); }
+  }
+
+  /* Action buttons row */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .actions button {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .actions button:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .actions button:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  /* Context sentence & Pronunciation Tip box */
+  .context-box {
+    text-align: left;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-top: 6px;
+  }
+  .context-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .context-head span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .mini-speak {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .mini-speak:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .context-en {
+    font-size: 15.5px;
+    color: var(--text);
+    margin: 0 0 6px;
+    line-height: 1.65;
+  }
+  .context-en mark {
+    background: #fde68a;
+    color: #1c1b18;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .context-zh {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .tip-row {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 13px;
+    color: var(--accent);
+  }
+
+  /* Article Reader View */
+  .reader-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .reader-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .reader-sub {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .reader-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-outline {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .btn-outline.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .para-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .para-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .para-card.speaking {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.12);
+  }
+  .para-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .para-num {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .para-btns { display: flex; gap: 6px; }
+  .para-en {
+    font-size: 16px;
+    line-height: 1.75;
+    margin: 0;
+    color: var(--text);
+  }
+  .para-zh {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 10px 0 0;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .para-zh.hidden { display: none; }
+  .hl-word {
+    background: var(--amber-soft);
+    color: #7c4a03;
+    border-bottom: 2px solid #eab308;
+    padding: 0 3px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.15s ease;
+  }
+  .hl-word:hover { background: #fde68a; }
+
+  /* Word Popover Modal */
+  .popover-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 27, 24, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 60;
+  }
+  .popover-backdrop[hidden] { display: none; }
+  .popover {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    max-width: 440px;
+    width: 100%;
+    padding: 22px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+  }
+  .popover h3 { margin: 0 0 4px; font-size: 24px; }
+  .popover .pop-ipa { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  .popover .pop-zh { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+  .popover .pop-morph { font-size: 13.5px; background: var(--surface-soft); padding: 8px 12px; border-radius: 10px; margin-bottom: 14px; }
+  .popover-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
+  /* Quiz View */
+  .quiz-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+  }
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .quiz-progress-bar {
+    height: 7px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  .quiz-prompt {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .quiz-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 560px) {
+    .quiz-options { grid-template-columns: 1fr; }
+  }
+  .quiz-opt {
+    text-align: left;
+    padding: 14px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    background: var(--surface);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .quiz-opt.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .quiz-opt.wrong { background: var(--coral-soft); border-color: var(--coral); color: var(--coral); }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-explain {
+    background: var(--surface-soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .quiz-footer { display: flex; justify-content: flex-end; gap: 10px; }
+
+  footer {
+    max-width: 1120px;
+    margin: 0 auto 36px;
+    padding: 0 20px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-in">
+    <div class="brand">
+      <h1><a href="../index.html" style="text-decoration:none;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:999px;margin-right:4px;">← 總覽</a><span class="brand-badge">BBC</span> 新聞英文互動教練</h1>
+      <p>Taiwan's opposition fends off Beijing critic to hold Taipei mayoralty</p>
+    </div>
+    <div class="header-controls">
+      <div class="pill-toggle" role="group" aria-label="口音選擇">
+        <button id="accent-gb" class="active" type="button">🇬🇧 BBC 英式</button>
+        <button id="accent-us" type="button">🇺🇸 美式</button>
+      </div>
+      <div class="pill-toggle" role="group" aria-label="語速選擇">
+        <button id="rate-normal" class="active" type="button">1.0x</button>
+        <button id="rate-slow" type="button">0.75x 慢速</button>
+      </div>
+      <span id="progress-pill" class="progress-pill">已熟練 0 / 31</span>
+    </div>
+  </div>
+</header>
+
+<nav class="mode-bar" aria-label="學習模式">
+  <button class="mode-btn active" data-mode="coach" type="button">🎙️ 單字與片語發音教練</button>
+  <button class="mode-btn" data-mode="reader" type="button">📰 文章精讀與跟讀</button>
+  <button class="mode-btn" data-mode="quiz" type="button">✍️ 隨堂測驗</button>
+</nav>
+
+<main>
+  <!-- MODE 1: COACH -->
+  <section id="view-coach" class="coach-grid">
+    <aside class="side" aria-label="選擇練習內容">
+      <nav class="sub-tabs" role="tablist">
+        <button role="tab" data-subtab="vocab" aria-selected="true" type="button">精選單字</button>
+        <button role="tab" data-subtab="phrases" aria-selected="false" type="button">重點片語</button>
+        <button role="tab" data-subtab="custom" aria-selected="false" type="button">自訂練習</button>
+      </nav>
+
+      <div id="picker-vocab">
+        <div class="label">
+          <span>主題分類</span>
+          <button id="btn-random-vocab" class="mini-speak" type="button">🎲 隨機抽字</button>
+        </div>
+        <div id="cat-chips" class="chips"></div>
+        <div class="label">
+          <span>單字（點選練習）</span>
+          <span id="word-count"></span>
+        </div>
+        <div id="word-chips" class="chips words"></div>
+      </div>
+
+      <div id="picker-phrases" hidden>
+        <div class="label">
+          <span>新聞高頻片語與慣用語</span>
+          <button id="btn-random-phrase" class="mini-speak" type="button">🎲 隨機抽句</button>
+        </div>
+        <div id="phrase-chips" class="chips words"></div>
+      </div>
+
+      <div id="picker-custom" hidden>
+        <form id="custom-form" class="custom-form">
+          <input id="custom-input" type="text" maxlength="140" autocomplete="off"
+                 placeholder="輸入任意英文單字或新聞句子（例：fend off a challenge）">
+          <button type="submit">開始練習這句</button>
+        </form>
+        <p class="hint-text">提示：可輸入文章裡任何想加強發音的句子，或貼上其他單字練習跟讀與錄音回放。</p>
+      </div>
+    </aside>
+
+    <section class="card" aria-live="polite">
+      <div class="card-top-row">
+        <span id="card-cat" class="cat-tag">選舉與政局</span>
+        <button id="btn-master" class="master-btn" type="button">☆ 標記為已熟練</button>
+      </div>
+
+      <div id="card-target" class="target">concede</div>
+      <div class="ipa-row">
+        <span id="card-ipa" class="ipa">/kənˈsiːd/</span>
+        <span id="card-pos" class="pos-badge">v.</span>
+      </div>
+      <div id="card-meaning" class="meaning">承認（失敗、錯誤）；讓步</div>
+
+      <div id="card-morpheme" class="morpheme-box"></div>
+
+      <p id="bubble" class="feedback">先按「聽標準音」，再按紅色麥克風唸出來試試看！</p>
+      <div id="match-tokens" class="match-tokens" hidden></div>
+
+      <div>
+        <button id="btn-mic" class="mic" type="button">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.6a6 6 0 0 0 5-5.9Z"/>
+          </svg>
+          <span id="mic-label">按一下，唸出來</span>
+        </button>
+      </div>
+
+      <div class="actions">
+        <button id="btn-hear-coach" type="button">🔊 聽標準音</button>
+        <button id="btn-hear-me" type="button" disabled>🎧 聽我自己</button>
+        <button id="btn-prev" type="button">‹ 上一個</button>
+        <button id="btn-next" type="button">下一個 ›</button>
+      </div>
+
+      <div id="context-box" class="context-box">
+        <div class="context-head">
+          <span>📰 新聞原句脈絡</span>
+          <button id="btn-hear-sentence" class="mini-speak" type="button">🔊 朗讀原句</button>
+        </div>
+        <p id="card-ex-en" class="context-en"></p>
+        <p id="card-ex-zh" class="context-zh"></p>
+        <div id="card-tip" class="tip-row"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- MODE 2: ARTICLE READER -->
+  <section id="view-reader" hidden>
+    <div class="reader-toolbar">
+      <div>
+        <h2 class="reader-title">Taiwan's opposition fends off Beijing critic to hold Taipei mayoralty</h2>
+        <p class="reader-sub">點擊黃色底線的重點單字或片語可即時查看解釋與發音；按「跟讀」可帶入發音教練練習。</p>
+      </div>
+      <div class="reader-actions">
+        <button id="btn-toggle-zh" class="btn-outline active" type="button">顯示中文翻譯</button>
+        <button id="btn-play-all" class="btn-outline" type="button">▶ 連續朗讀全文</button>
+        <button id="btn-stop-all" class="btn-outline" type="button" hidden>⏹ 停止朗讀</button>
+      </div>
+    </div>
+    <div id="para-list" class="para-list"></div>
+  </section>
+
+  <!-- MODE 3: QUIZ -->
+  <section id="view-quiz" hidden>
+    <div class="quiz-wrap">
+      <div class="quiz-meta">
+        <span id="quiz-counter">第 1 / 10 題</span>
+        <span id="quiz-score">目前得分：0</span>
+      </div>
+      <div class="quiz-progress-bar">
+        <div id="quiz-progress-fill" class="quiz-progress-fill" style="width: 10%"></div>
+      </div>
+      <div id="quiz-body"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Popover for clicking highlighted words in Article Reader -->
+<div id="popover-backdrop" class="popover-backdrop" hidden>
+  <div class="popover" role="dialog" aria-modal="true">
+    <h3 id="pop-word"></h3>
+    <div id="pop-ipa" class="pop-ipa"></div>
+    <div id="pop-zh" class="pop-zh"></div>
+    <div id="pop-morph" class="pop-morph"></div>
+    <div class="popover-actions">
+      <button id="pop-hear" class="btn-outline" type="button">🔊 聽發音</button>
+      <button id="pop-practice" class="btn-outline active" type="button">🎙️ 去發音教練練習</button>
+      <button id="pop-close" class="btn-outline" type="button">關閉</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  文章來源：<a href="https://www.bbc.com/news/articles/c58j4mw1ndwyo" target="_blank" rel="noopener">BBC News (2026)</a> ｜ 支援離線瀏覽與瀏覽器語音合成（Web Speech API）
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const VOCAB = [
+    {
+      id: 'mayoralty', word: 'mayoralty', ipa: '/ˈmeɪ.ə.rəl.ti/', pos: 'n.', cat: '選舉與政局',
+      zh: '市長職位、市長任期',
+      morpheme: 'mayor（市長）+ -alty（職位名詞字尾，同 royalty）',
+      exampleEn: "Taiwan's opposition fends off Beijing critic to hold Taipei mayoralty.",
+      exampleZh: '台灣在野黨擊退北京批評者，保住台北市長寶座。',
+      tip: '發音提示：重音在第一音節 MAY-or-al-ty，共四個音節，尾音 -ty 輕讀。'
+    },
+    {
+      id: 'stronghold', word: 'stronghold', ipa: '/ˈstrɒŋ.həʊld/', pos: 'n.', cat: '選舉與政局',
+      zh: '票倉、據點、大本營',
+      morpheme: 'strong（堅固的）+ hold（守住）→ 易守難攻的堡壘／票倉',
+      exampleEn: 'His Democratic Progressive Party (DPP) won in areas seen as KMT strongholds.',
+      exampleZh: '他所屬的民進黨在多個被視為國民黨傳統鐵票區的地區拿下勝選。',
+      tip: '發音提示：複合字重音在第一音節 STRONG-hold，英式 o 偏向 /ɒ/。'
+    },
+    {
+      id: 'gauge', word: 'gauge', ipa: '/ɡeɪdʒ/', pos: 'n. / v.', cat: '選舉與政局',
+      zh: '風向球、衡量標準；測量',
+      morpheme: '原指「量規／儀表」，引申為衡量民意與趨勢的「風向球」',
+      exampleEn: 'The results are seen as a gauge of party support ahead of presidential elections.',
+      exampleZh: '這項結果被視為總統大選前，各政黨支持度的重要風向球。',
+      tip: '發音提示：注意拼法是 au，但發音是長雙母音 /eɪ/，唸起來和 cage 押韻（/ɡeɪdʒ/）！'
+    },
+    {
+      id: 'upset', word: 'upset', ipa: '/ˈʌp.set/', pos: 'n.', cat: '選舉與政局',
+      zh: '（選舉或比賽中的）爆冷、意外結果',
+      morpheme: 'up（翻轉）+ set（放置）→ 把既定預期翻盤、大爆冷門',
+      exampleEn: 'A victory for Shen, a former civil defence activist, would have been a major upset.',
+      exampleZh: '身為前民防倡議者的沈伯洋若能勝出，原本會是一場重大爆冷。',
+      tip: '發音提示：當「爆冷（名詞）」時重音常在前 UP-set；當「心煩的（形容詞）」時重音在後 up-SET。'
+    },
+    {
+      id: 'concede', word: 'concede', ipa: '/kənˈsiːd/', pos: 'v.', cat: '選舉與政局',
+      zh: '承認（失敗、錯誤）；讓步',
+      morpheme: 'con-（完全）+ -cede（走／退讓，同 precede / recede）→ 退讓、承認敗選',
+      exampleEn: 'Conceding defeat, he said: "There will be times we succeed, and there will be times we fail."',
+      exampleZh: '他在承認敗選時表示：「我們有時會成功，有時會失敗。」',
+      tip: '發音提示：與 Demetria 的 -cede 字根家族同源！重音在第二音節 -CEDE（長母音 /iː/）。'
+    },
+    {
+      id: 'endorse', word: 'endorse', ipa: '/ɪnˈdɔːs/', pos: 'v.', cat: '選舉與政局',
+      zh: '肯定、背書、公開支持',
+      morpheme: 'en-（在……上）+ dors（背部，拉丁文 dorsum）→ 在支票背面簽名背書',
+      exampleEn: 'Chiang said that the residents of Taipei had used their vote to endorse the city government\'s performance.',
+      exampleZh: '蔣萬安表示，台北市民用選票肯定了市府團隊的施政表現。',
+      tip: '發音提示：重音在第二音節 -DORSE，尾音 /s/ 清晰收尾。'
+    },
+    {
+      id: 'contender', word: 'contender', ipa: '/kənˈten.dər/', pos: 'n.', cat: '選舉與政局',
+      zh: '競爭者、角逐者',
+      morpheme: 'con-（共同）+ tend（伸展／爭取）+ -er（人）→ 共同角逐席位的人',
+      exampleEn: 'Lu Shiow-yen is considered a leading contender for her party\'s nomination for president.',
+      exampleZh: '盧秀燕被視為角逐下屆國民黨總統提名的熱門人選。',
+      tip: '發音提示：重音在第二音節 con-TEN-der，con- 輕讀成 /kən/。'
+    },
+    {
+      id: 'incumbent', word: 'incumbent', ipa: '/ɪnˈkʌm.bənt/', pos: 'adj. / n.', cat: '選舉與政局',
+      zh: '現任的；現任者',
+      morpheme: 'in-（在……上）+ cumb（躺／坐鎮）+ -ent → 目前坐鎮該職位的「現任者」',
+      exampleEn: 'Incumbent DPP president Lai Ching-te is widely expected to run for a second term.',
+      exampleZh: '現任民進黨籍總統賴清德普遍預料將尋求連任。',
+      tip: '發音提示：重音在第二音節 in-CUM-bent（/ʌ/ 如 cup）。'
+    },
+    {
+      id: 'sanction', word: 'sanction', ipa: '/ˈsæŋk.ʃən/', pos: 'n. / v.', cat: '兩岸與外交',
+      zh: '制裁；（正式）批准',
+      morpheme: 'sanct（神聖法令）+ -ion → 依法執行的強制處分／制裁',
+      exampleEn: 'He beat the ruling party\'s Puma Shen, a former activist under sanctions by Beijing.',
+      exampleZh: '他擊敗了執政黨候選人、曾遭北京制裁的前社運人士沈伯洋。',
+      tip: '發音提示：第一音節有鼻音 /ŋk/，SANK-shun，注意 /k/ 要輕輕帶出。'
+    },
+    {
+      id: 'separatist', word: 'separatist', ipa: '/ˈsep.ər.ə.tɪst/', pos: 'n. / adj.', cat: '兩岸與外交',
+      zh: '分離主義者、分裂份子',
+      morpheme: 'separate（分離）+ -ist（主義者）',
+      exampleEn: 'The Chinese Communist Party (CCP) refuses to engage with the DPP, which it views as separatists.',
+      exampleZh: '中國共產黨拒絕與民進黨往來，並將其視為分裂勢力。',
+      tip: '發音提示：重音在第一音節 SEP-er-a-tist，中間音節快速輕讀。'
+    },
+    {
+      id: 'persistent', word: 'persistent', ipa: '/pəˈsɪs.tənt/', pos: 'adj.', cat: '兩岸與外交',
+      zh: '持續不斷的、堅持不懈的',
+      morpheme: 'per-（貫穿到底）+ sist（站立）+ -ent → 始終站著不退、持續不斷',
+      exampleEn: 'The elections took place against a backdrop of persistent military pressure from Beijing.',
+      exampleZh: '這場選舉是在北京持續軍事施壓的背景下舉行。',
+      tip: '發音提示：重音在第二音節 per-SIS-tent。'
+    },
+    {
+      id: 'encircle', word: 'encircle', ipa: '/ɪnˈsɜː.kəl/', pos: 'v.', cat: '兩岸與外交',
+      zh: '包圍、環繞',
+      morpheme: 'en-（使成為）+ circle（圓圈）→ 圍成一圈、包圍',
+      exampleEn: 'Beijing routinely encircles the island with fighter jets and warships.',
+      exampleZh: '北京經常性派遣軍機與軍艦繞台巡航（包圍該島）。',
+      tip: '發音提示：重音在第二音節 en-CIR-cle，母音 /ɜː/ 與 bird 相同。'
+    },
+    {
+      id: 'inevitably', word: 'inevitably', ipa: '/ɪnˈev.ɪ.tə.bli/', pos: 'adv.', cat: '兩岸與外交',
+      zh: '不可避免地、必然地',
+      morpheme: 'in-（不）+ evit（避開）+ -ably → 無法避開地、必然地',
+      exampleEn: 'It cannot stop the historical trend that the motherland must and will inevitably be reunified.',
+      exampleZh: '這阻擋不了祖國終將統一、也必將統一的歷史大勢。',
+      tip: '發音提示：五個音節，重音在第二音節 in-EV-i-ta-bly。'
+    },
+    {
+      id: 'precondition', word: 'precondition', ipa: '/ˌpriː.kənˈdɪʃ.ən/', pos: 'n.', cat: '兩岸與外交',
+      zh: '先決條件、前提',
+      morpheme: 'pre-（在……之前）+ condition（條件）→ 事先設下的前提條件',
+      exampleEn: 'Taiwan\'s Mainland Affairs Council called on the CCP to engage with "no preconditions and equal dignity".',
+      exampleZh: '台灣陸委會呼籲中共應在「不設前提、對等尊嚴」的原則下展開對話。',
+      tip: '發音提示：次重音在 pre-（長音 /priː/），主重音在 -DI-tion。'
+    },
+    {
+      id: 'leverage', word: 'leverage', ipa: '/ˈliː.vər.ɪdʒ/', pos: 'v. / n.', cat: '輿論與攻防',
+      zh: '善用、槓桿運用；影響力',
+      morpheme: 'lever（槓桿）+ -age → 像槓桿一樣放大效果、善加運用',
+      exampleEn: 'Shen leveraged social media to mount an innovative campaign focused on local issues.',
+      exampleZh: '沈伯洋善用社群媒體，發起聚焦在地議題的創新選戰。',
+      tip: '發音提示：英式常讀 /ˈliː.vər.ɪdʒ/，美式常讀 /ˈlev.ər.ɪdʒ/，兩種都正確！'
+    },
+    {
+      id: 'undermine', word: 'undermine', ipa: '/ˌʌn.dəˈmaɪn/', pos: 'v.', cat: '輿論與攻防',
+      zh: '破壞、削弱、暗中損害',
+      morpheme: 'under（在底下）+ mine（挖地道）→ 從地基挖空、暗中削弱',
+      exampleEn: 'Others sought to undermine or ridicule politicians by showing them in children\'s clothing.',
+      exampleZh: '另一些影片將政治人物合成穿上童裝，企圖抹黑或嘲弄他們。',
+      tip: '發音提示：主重音在最後音節 under-MINE（/maɪn/）。'
+    },
+    {
+      id: 'ridicule', word: 'ridicule', ipa: '/ˈrɪd.ɪ.kjuːl/', pos: 'v. / n.', cat: '輿論與攻防',
+      zh: '嘲笑、奚落',
+      morpheme: 'ridi（笑，同 ridiculous 荒謬的）+ -cule → 拿來取笑、奚落',
+      exampleEn: 'Others sought to undermine or ridicule politicians by showing them in children\'s clothing.',
+      exampleZh: '另一些影片企圖抹黑或嘲弄政治人物。',
+      tip: '發音提示：重音在第一音節 RID-i-cule，尾音 -cule 讀作 /kjuːl/。'
+    },
+    {
+      id: 'underscore', word: 'underscore', ipa: '/ˌʌn.dəˈskɔːr/', pos: 'v.', cat: '輿論與攻防',
+      zh: '突顯、強調',
+      morpheme: 'under（下方）+ score（畫線）→ 在文字下方畫底線、特別強調',
+      exampleEn: 'His reduced majority underscores a challenging picture for the KMT across Taiwan.',
+      exampleZh: '他領先幅度的縮減，突顯了國民黨在全台面臨的嚴峻局勢。',
+      tip: '發音提示：主重音在最後音節 under-SCORE。'
+    },
+    {
+      id: 'jeopardise', word: 'jeopardise', ipa: '/ˈdʒep.ə.daɪz/', pos: 'v.', cat: '風險與變局',
+      zh: '危及、危害（美式拼法：jeopardize）',
+      morpheme: 'jeopardy（危險／險境）+ -ise（動詞字尾）→ 使置於險境',
+      exampleEn: 'Lu\'s inability to hand her Taichung mayor role to a KMT successor will jeopardise her chances.',
+      exampleZh: '盧秀燕未能將台中市長交棒給國民黨接班人，將危及她的機會。',
+      tip: '發音提示：eo 只發短母音 /e/，讀作 JEP-er-dize，不要把 o 唸出來！'
+    },
+    {
+      id: 'exacerbate', word: 'exacerbate', ipa: '/ɪɡˈzæs.ə.beɪt/', pos: 'v.', cat: '風險與變局',
+      zh: '使惡化、加劇',
+      morpheme: 'ex-（完全）+ acerb（尖銳／苦澀）+ -ate → 讓問題更尖銳惡化',
+      exampleEn: 'It will jeopardise her chances of securing her party\'s nomination, as well as exacerbating party infighting.',
+      exampleZh: '這不僅會危及她爭取黨內提名的機會，還可能加劇黨內內鬥。',
+      tip: '發音提示：重音在第二音節 ig-ZAS-er-bate，c 唸 /s/。'
+    },
+    {
+      id: 'infighting', word: 'infighting', ipa: '/ˈɪn.faɪ.tɪŋ/', pos: 'n.', cat: '風險與變局',
+      zh: '內部傾軋、內鬥',
+      morpheme: 'in（內部）+ fighting（爭鬥）→ 組織內部的權力鬥爭',
+      exampleEn: 'The loss could end up exacerbating party infighting, Yang said.',
+      exampleZh: '楊威廉表示，這場敗選可能加劇黨內內鬥。',
+      tip: '發音提示：重音在第一音節 IN-fight-ing。'
+    },
+    {
+      id: 'recalibrate', word: 'recalibrate', ipa: '/ˌriːˈkæl.ɪ.breɪt/', pos: 'v.', cat: '風險與變局',
+      zh: '重新校準、重新調整',
+      morpheme: 're-（重新）+ calibrate（校準刻度）→ 依新局勢重新調整策略',
+      exampleEn: 'Beijing will determine whether they need to recalibrate their approach toward the 2028 election.',
+      exampleZh: '北京將評估是否需要重新調整因應 2028 年總統大選的策略。',
+      tip: '發音提示：主重音在 CAL，讀作 ree-CAL-i-brate。'
+    }
+  ];
+
+  const PHRASES = [
+    {
+      id: 'fend-off', word: 'fend off', ipa: '/fend ɒf/', pos: 'phr. v.', cat: '重點片語',
+      zh: '擊退、抵擋、成功應付',
+      morpheme: 'fend（源自 defend 防禦）+ off（離開）→ 把對手／挑戰擋在門外',
+      exampleEn: 'Chiang fended off a considerable challenge from the DPP\'s Shen.',
+      exampleZh: '蔣萬安成功抵擋了來自民進黨沈伯洋的強勁挑戰。',
+      tip: '連音提示：fend 結尾的 /d/ 與 off 連讀，聽起來像 fen-doff。'
+    },
+    {
+      id: 'mount-a-campaign', word: 'mount a campaign', ipa: '/maʊnt ə kæmˈpeɪn/', pos: 'collocation', cat: '重點片語',
+      zh: '發起／展開一場競選活動或運動',
+      morpheme: 'mount（籌備發動）+ campaign（競選／運動）；注意 campaign 的 g 不發音',
+      exampleEn: 'Shen leveraged social media to mount an innovative campaign focused on local issues.',
+      exampleZh: '沈伯洋善用社群媒體，發起一場聚焦在地議題的創新選戰。',
+      tip: '發音提示：campaign 唸作 /kæmˈpeɪn/，字母 g 完全不發音！'
+    },
+    {
+      id: 'carry-forward', word: 'carry forward', ipa: '/ˈkær.i ˈfɔː.wəd/', pos: 'phr. v.', cat: '重點片語',
+      zh: '延續、發揚、推進',
+      morpheme: 'carry（承載）+ forward（向前）→ 把精神或任務一路帶向未來',
+      exampleEn: 'We will carry forward Taiwan\'s courage and spirit, it will not decline.',
+      exampleZh: '我們會持續延續台灣的勇氣與精神，它不會消退。',
+      tip: '語氣提示：演講常用鼓勵語氣，重音落在 FOR-ward。'
+    },
+    {
+      id: 'in-the-run-up-to', word: 'in the run-up to', ipa: '/ɪn ðə ˈrʌn.ʌp tuː/', pos: 'prep. phr.', cat: '重點片語',
+      zh: '在……前夕、在……的籌備期間',
+      morpheme: 'run-up（起跑助跑階段）→ 大事登場前的關鍵準備期',
+      exampleEn: 'In the run-up to the vote, Beijing had called Shen a "danger to stability".',
+      exampleZh: '在投票前夕，北京曾稱沈伯洋是「穩定的危險」。',
+      tip: '連音提示：run-up 連讀成 ru-nup，to 在句子中弱讀成 /tə/。'
+    },
+    {
+      id: 'bread-and-butter-issues', word: 'bread-and-butter issues', ipa: '/ˌbred.ənˈbʌt.ər ˈɪʃ.uːz/', pos: 'idiom', cat: '重點片語',
+      zh: '民生議題、切身的基本生活問題',
+      morpheme: 'bread and butter（麵包與奶油）→ 最基本、攸關日常生計的事（物價、房價、交通）',
+      exampleEn: 'Although bread-and-butter issues were the focus of local elections across Taiwan...',
+      exampleZh: '儘管全台地方選舉聚焦於民生切身議題……',
+      tip: '連音提示：and 弱讀為 /ən/，唸成 bread-n-butter 聽起來最道地！'
+    },
+    {
+      id: 'against-a-backdrop-of', word: 'against a backdrop of', ipa: '/əˈɡenst ə ˈbæk.drɒp əv/', pos: 'prep. phr.', cat: '重點片語',
+      zh: '在……的背景下',
+      morpheme: 'backdrop（舞台背景布幕）→ 事件發生時的大環境與氛圍',
+      exampleEn: 'They took place against a backdrop of persistent military pressure from Beijing.',
+      exampleZh: '這場投票是在北京持續軍事施壓的背景下舉行。',
+      tip: '新聞寫作神器：用來銜接宏觀局勢與具體事件，重音在 BACK-drop。'
+    },
+    {
+      id: 'dodge-a-nightmare', word: 'dodge their worst nightmare', ipa: '/dɒdʒ ðeə wɜːst ˈnaɪt.meər/', pos: 'idiom', cat: '重點片語',
+      zh: '躲過最糟的惡夢（類同 dodge a bullet）',
+      morpheme: 'dodge（敏捷閃避）+ worst nightmare（最糟惡夢）',
+      exampleEn: 'Beijing has "dodged their worst nightmare" of having Taipei run by the DPP and Puma Shen.',
+      exampleZh: '北京「躲過了最糟的惡夢」，也就是台北由民進黨與沈伯洋執政的局面。',
+      tip: '發音提示：dodge 的 dge 發 /dʒ/，nightmare 重音在 NIGHT。'
+    },
+    {
+      id: 'silent-majority', word: 'silent majority', ipa: '/ˈsaɪ.lənt məˈdʒɒr.ə.ti/', pos: 'noun phr.', cat: '重點片語',
+      zh: '沉默多數',
+      morpheme: 'silent（沉默不發聲的）+ majority（多數人）',
+      exampleEn: 'The result showed that a "silent majority" in Taipei wanted stability, prosperity and practical solutions.',
+      exampleZh: '這項結果顯示台北的「沉默多數」渴望穩定、繁榮以及務實解決問題。',
+      tip: '發音提示：majority 重音在第二音節 ma-JOR-i-ty。'
+    },
+    {
+      id: 'take-the-wind-out-of-sails', word: 'take the wind out of someone\'s sails', ipa: '/teɪk ðə wɪnd aʊt əv ... seɪlz/', pos: 'idiom', cat: '重點片語',
+      zh: '挫某人銳氣、削弱某人的氣勢／動能',
+      morpheme: '航海慣用語：把船帆裡的風抽走 → 讓對手頓失前進氣勢',
+      exampleEn: 'The DPP not winning in Taipei does "take the wind out of [Lai Ching-te\'s] re-election sails".',
+      exampleZh: '民進黨未能拿下台北，確實「削弱了賴清德連任之路的氣勢」。',
+      tip: '發音提示：wind 在這裡指「風」，讀短音 /wɪnd/（不是捲繞的 /waɪnd/）。'
+    }
+  ];
+
+  const PARAGRAPHS = [
+    {
+      en: "Taiwan's main opposition party held key mayoral seats in Taipei, but posted significant losses elsewhere in crucial local elections on Saturday.",
+      zh: '台灣主要在野黨於週六舉行的關鍵地方選舉中，成功守住台北的重要市長席次，但在其他地區則遭遇顯著挫敗。'
+    },
+    {
+      en: "Chiang Wan-an of the Kuomintang (KMT), which favours closer ties with China, won nearly 54% of the vote in Taipei's keenly watched race, beating the ruling party's Puma Shen, a former activist under sanctions by Beijing.",
+      zh: '主張與中國建立更緊密關係的國民黨（KMT）籍候選人蔣萬安，在備受矚目的台北市長選戰中贏得近 54% 的選票，擊敗執政黨候選人、曾遭北京制裁的前社運人士沈伯洋。'
+    },
+    {
+      en: 'But Shen said the outcome was still a "victory for democracy", with his Democratic Progressive Party (DPP) winning in areas seen as KMT strongholds.',
+      zh: '然而，沈伯洋表示，這項結果仍是「民主的勝利」，因為他所屬的民主進步黨（DPP）在多個被視為國民黨傳統鐵票區的地區拿下勝選。'
+    },
+    {
+      en: 'The results will not impact policy towards China, which claims Taiwan as its territory, but are seen as a gauge of party support ahead of presidential elections due in early 2028.',
+      zh: '雖然這場選舉結果不會直接改變對中政策——中國宣稱台灣是其領土——但普遍被視為 2028 年初總統大選前，各政黨支持度的重要風向球。'
+    },
+    {
+      en: "Chiang fended off a considerable challenge from the DPP's Shen, who leveraged social media to mount an innovative campaign focused on local issues, including affordable housing and public transport.",
+      zh: '蔣萬安成功抵擋了來自民進黨沈伯洋的強勁挑戰；沈伯洋善用社群媒體，發起一場聚焦可負擔住宅與大眾運輸等在地議題的創新選戰。'
+    },
+    {
+      en: 'The DPP has not held the Taipei mayor position for nearly three decades, so a victory for Shen, a former civil defence activist, would have been a major upset.',
+      zh: '民進黨已近三十年未曾執政台北市，因此身為前民防倡議者的沈伯洋若能勝出，原本會是一場重大爆冷。'
+    },
+    {
+      en: 'Conceding defeat, he said: "There will be times we succeed, and there will be times we fail, but we will carry forward Taiwan\'s courage and spirit, it will not decline."',
+      zh: '沈伯洋在承認敗選時表示：「我們有時會成功，有時會失敗，但我們會持續延續台灣的勇氣與精神，它不會消退。」'
+    },
+    {
+      en: 'In the run-up to the vote, Beijing had called Shen a "danger to stability" in the Taiwan Strait. The DPP was also repeatedly targeted with AI videos spreading false claims about Shen and the party leader, President Lai Ching-te, BBC Verify found.',
+      zh: '在投票前夕，北京曾稱沈伯洋是台海「穩定的危險」。BBC 事實查核團隊亦發現，民進黨在選前屢遭 AI 假影片攻擊，散布關於沈伯洋及總統賴清德的不實言論。'
+    },
+    {
+      en: "Deepfakes appeared to show Shen using drugs, while others sought to undermine or ridicule politicians by showing them in children's clothing. The Chinese Communist Party (CCP) refuses to engage with the DPP, which it views as separatists.",
+      zh: '其中部分深偽影片看似呈現沈伯洋吸毒的畫面，另一些則將政治人物合成穿上童裝，企圖抹黑或嘲弄他們。中共拒絕與民進黨往來，並將其視為分裂勢力。'
+    },
+    {
+      en: 'Although bread-and-butter issues were the focus of local elections across Taiwan, they took place against a backdrop of persistent military pressure from Beijing, which routinely encircles the island with fighter jets and warships.',
+      zh: '儘管全台地方選舉聚焦於民生切身議題，這場投票仍是在北京持續軍事施壓的背景下舉行——中國軍機與軍艦經常性繞台巡航。'
+    },
+    {
+      en: 'Beijing has "dodged their worst nightmare" of having Taipei run by the DPP and Puma Shen, said William Yang, Senior Northeast Asia Analyst at the International Crisis Group.',
+      zh: '國際危機組織東北亞資深分析師楊威廉表示，北京「躲過了最糟的惡夢」，也就是台北由民進黨與沈伯洋執政的局面。'
+    },
+    {
+      en: 'In its first statement since the vote, China\'s Taiwan Affairs Office said: "No matter how Taiwan\'s political landscape changes... It cannot stop the historical trend that the motherland must and will inevitably be reunified."',
+      zh: '中國國台辦在選後發表的首份聲明中稱：「無論台灣政局如何變化……都阻擋不了祖國終將統一、也必將統一的歷史大勢。」'
+    },
+    {
+      en: 'Taiwan\'s Mainland Affairs Council called on the CCP to engage with its democratically elected government with "no preconditions and equal dignity".',
+      zh: '台灣陸委會則呼籲中共，應在「不設前提、對等尊嚴」的原則下，與台灣民選政府展開對話。'
+    },
+    {
+      en: 'Speaking through tears at his own campaign event, Chiang said that the residents of Taipei had used their vote "to endorse the city government\'s performance". He added that a "silent majority" in Taipei wanted "stability, prosperity and practical solutions to problems, rather than political noise and division".',
+      zh: '蔣萬安在自己的競選活動中含淚致詞，表示台北市民用選票「肯定了市府團隊的施政表現」。他補充說，台北的「沉默多數」渴望穩定、繁榮與務實解決問題，而非政治口水與對立。'
+    },
+    {
+      en: 'However, Chiang triumphed with a much-reduced majority from his initial victory four years ago, when he won with more than 67% of the vote. His reduced majority underscores a challenging picture for the KMT across Taiwan, which was defeated in areas historically considered strongholds for the party.',
+      zh: '不過，相較於四年前以超過 67% 得票率首度勝選，蔣萬安本次的勝選差距大幅縮小。這突顯了國民黨在全台面臨的嚴峻局勢——該黨在多個傳統票倉落敗。'
+    },
+    {
+      en: "The party lost in the central city of Taichung, whose outgoing KMT mayor, Lu Shiow-yen, had served a maximum eight years in office and is considered a leading contender for her party's nomination for president.",
+      zh: '國民黨在中部大城台中敗選；即將卸任的國民黨籍台中市長盧秀燕已做滿八年任期上限，並被視為角逐下屆國民黨總統提名的熱門人選。'
+    },
+    {
+      en: "Lu's inability to hand her Taichung mayor role to a KMT successor will jeopardise her chances of securing her party's nomination, as well as exacerbating party infighting, Yang said. \"Beijing will have to closely monitor the power struggle in the KMT in the coming months and then determine whether they need to recalibrate their approach toward dealing with the 2028 presidential election,\" Yang said.",
+      zh: '楊威廉指出，盧秀燕未能將台中市長交棒給國民黨接班人，不僅會危及她爭取黨內提名的機會，還可能加劇黨內內鬥。「北京在未來數月將不得不密切觀察國民黨內的權力角力，進而決定是否需要重新調整因應 2028 年總統大選的策略。」'
+    },
+    {
+      en: 'Incumbent DPP president Lai Ching-te, who Beijing also views as a "separatist", is widely expected to run for a second term in 2028. But Lev Nachman, an associate professor at National Taiwan University, said the DPP not winning in Taipei does "take the wind out of [Lai Ching-te\'s] re-election sails".',
+      zh: '同樣被北京視為「分裂份子」的現任民進黨籍總統賴清德，普遍預料將在 2028 年尋求連任。但台大副教授南樂指出，民進黨未能拿下台北，確實「削弱了賴清德連任之路的氣勢」。'
+    }
+  ];
+
+  const ALL_ITEMS = [...VOCAB, ...PHRASES];
+  const CATEGORIES = ['全部', '選舉與政局', '兩岸與外交', '輿論與攻防', '風險與變局'];
+  const STORAGE_KEY = 'bbc_taipei_coach_mastered_v1';
+
+  const state = {
+    mode: 'coach',
+    subtab: 'vocab',
+    cat: '全部',
+    currentItem: VOCAB.find((v) => v.id === 'concede') || VOCAB[0],
+    customItem: null,
+    accent: 'en-GB',
+    rate: 1.0,
+    showZh: true,
+    mastered: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')),
+    isRecording: false,
+    userAudioUrl: null,
+    recognition: null,
+    mediaRecorder: null,
+    audioChunks: [],
+    playAllIdx: -1,
+    quizQuestions: [],
+    quizIdx: 0,
+    quizScore: 0,
+    quizAnswered: false,
+  };
+
+  // URL parameter support (e.g. ?word=concede or ?item=fend-off)
+  const params = new URLSearchParams(window.location.search);
+  const qWord = (params.get('word') || params.get('item') || '').toLowerCase().trim();
+  if (qWord) {
+    const foundV = VOCAB.find((v) => v.id === qWord || v.word.toLowerCase() === qWord);
+    const foundP = PHRASES.find((p) => p.id === qWord || p.word.toLowerCase() === qWord);
+    if (foundV) {
+      state.subtab = 'vocab';
+      state.currentItem = foundV;
+    } else if (foundP) {
+      state.subtab = 'phrases';
+      state.currentItem = foundP;
+    }
+  }
+
+  // DOM refs
+  const el = (id) => document.getElementById(id);
+
+  function saveMastered() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.mastered]));
+    updateProgressPill();
+  }
+
+  function updateProgressPill() {
+    el('progress-pill').textContent = `已熟練 ${state.mastered.size} / ${ALL_ITEMS.length}`;
+  }
+
+  // TTS Helper
+  function speakText(text, onEnd) {
+    if (!('speechSynthesis' in window)) {
+      setBubble('此瀏覽器不支援語音合成功能。', 'warn');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = state.accent;
+    utter.rate = state.rate;
+
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find((v) => v.lang.toLowerCase().startsWith(state.accent.toLowerCase()));
+    if (preferred) utter.voice = preferred;
+    if (onEnd) utter.onend = onEnd;
+    window.speechSynthesis.speak(utter);
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  // Feedback bubble
+  function setBubble(msg, tone = '') {
+    const b = el('bubble');
+    b.textContent = msg;
+    b.className = 'feedback' + (tone ? ' ' + tone : '');
+  }
+
+  // Filtered vocab list
+  function getVisibleList() {
+    if (state.subtab === 'phrases') return PHRASES;
+    if (state.subtab === 'vocab') {
+      return state.cat === '全部' ? VOCAB : VOCAB.filter((v) => v.cat === state.cat);
+    }
+    return state.customItem ? [state.customItem] : [];
+  }
+
+  function renderSidebar() {
+    // Subtabs
+    document.querySelectorAll('.sub-tabs button').forEach((btn) => {
+      btn.setAttribute('aria-selected', String(btn.dataset.subtab === state.subtab));
+    });
+    el('picker-vocab').hidden = state.subtab !== 'vocab';
+    el('picker-phrases').hidden = state.subtab !== 'phrases';
+    el('picker-custom').hidden = state.subtab !== 'custom';
+
+    // Category chips
+    const catBox = el('cat-chips');
+    catBox.innerHTML = '';
+    CATEGORIES.forEach((cat) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip' + (state.cat === cat ? ' active' : '');
+      btn.textContent = cat;
+      btn.addEventListener('click', () => {
+        state.cat = cat;
+        const list = getVisibleList();
+        if (list.length && !list.some((x) => x.id === state.currentItem.id)) {
+          selectItem(list[0]);
+        } else {
+          renderSidebar();
+        }
+      });
+      catBox.appendChild(btn);
+    });
+
+    // Word chips
+    const vList = state.cat === '全部' ? VOCAB : VOCAB.filter((v) => v.cat === state.cat);
+    el('word-count').textContent = `${vList.length} 字`;
+    const wBox = el('word-chips');
+    wBox.innerHTML = '';
+    vList.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip'
+        + (state.currentItem.id === item.id ? ' active' : '')
+        + (state.mastered.has(item.id) ? ' mastered' : '');
+      btn.textContent = item.word;
+      btn.addEventListener('click', () => selectItem(item));
+      wBox.appendChild(btn);
+    });
+
+    // Phrase chips
+    const pBox = el('phrase-chips');
+    pBox.innerHTML = '';
+    PHRASES.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip'
+        + (state.currentItem.id === item.id ? ' active' : '')
+        + (state.mastered.has(item.id) ? ' mastered' : '');
+      btn.textContent = item.word;
+      btn.addEventListener('click', () => selectItem(item));
+      pBox.appendChild(btn);
+    });
+  }
+
+  function highlightInSentence(sentence, targetWord) {
+    const escaped = targetWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // Match inflections for single words
+    const pattern = targetWord.includes(' ')
+      ? new RegExp(`(${escaped.replace(/someone's/i, "[\\w\\s\\[\\]'’-]+")})`, 'gi')
+      : new RegExp(`(\\b${escaped.slice(0, Math.max(4, escaped.length - 1))}[a-z]*\\b)`, 'gi');
+    return sentence.replace(pattern, '<mark>$1</mark>');
+  }
+
+  function clearUserRecording() {
+    if (state.userAudioUrl) {
+      URL.revokeObjectURL(state.userAudioUrl);
+      state.userAudioUrl = null;
+    }
+    el('btn-hear-me').disabled = true;
+    el('match-tokens').hidden = true;
+    el('match-tokens').innerHTML = '';
+  }
+
+  function selectItem(item, autoSpeak = false) {
+    stopSpeakingAndRecording();
+    state.currentItem = item;
+    clearUserRecording();
+    renderSidebar();
+    renderCard();
+    if (window.innerWidth <= 840 && state.mode === 'coach') {
+      const cardEl = document.querySelector('.card');
+      cardEl && cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (autoSpeak) speakText(item.word);
+  }
+
+  function renderCard() {
+    const item = state.currentItem;
+    el('card-cat').textContent = item.cat || '自訂練習';
+    el('card-target').textContent = item.word;
+    el('card-ipa').textContent = item.ipa || '';
+    el('card-pos').textContent = item.pos || '';
+    el('card-pos').hidden = !item.pos;
+    el('card-meaning').textContent = item.zh || '自訂口說與跟讀練習';
+
+    const morphBox = el('card-morpheme');
+    if (item.morpheme) {
+      morphBox.hidden = false;
+      morphBox.innerHTML = `<span class="morpheme-label">字根／結構</span><span>${item.morpheme}</span>`;
+    } else {
+      morphBox.hidden = true;
+    }
+
+    const masterBtn = el('btn-master');
+    if (item.isCustom) {
+      masterBtn.hidden = true;
+    } else {
+      masterBtn.hidden = false;
+      const done = state.mastered.has(item.id);
+      masterBtn.className = 'master-btn' + (done ? ' is-mastered' : '');
+      masterBtn.textContent = done ? '★ 已熟練（點擊取消）' : '☆ 標記為已熟練';
+    }
+
+    const ctxBox = el('context-box');
+    if (item.exampleEn) {
+      ctxBox.hidden = false;
+      el('card-ex-en').innerHTML = highlightInSentence(item.exampleEn, item.word);
+      el('card-ex-zh').textContent = item.exampleZh || '';
+      const tipEl = el('card-tip');
+      tipEl.textContent = item.tip ? '💡 ' + item.tip : '';
+      tipEl.hidden = !item.tip;
+    } else {
+      ctxBox.hidden = true;
+    }
+
+    setBubble('先按「聽標準音」，再按紅色麥克風唸出來試試看！');
+  }
+
+  // Speech Comparison & Recording
+  function normalizeWords(str) {
+    return str
+      .toLowerCase()
+      .replace(/['’]/g, '')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+  }
+
+  function evaluateSpoken(transcript) {
+    const targetWords = normalizeWords(state.currentItem.word.replace(/someone's/i, ''));
+    const spokenWords = normalizeWords(transcript);
+    const spokenSet = new Set(spokenWords);
+
+    const tokenBox = el('match-tokens');
+    tokenBox.innerHTML = '';
+    let matched = 0;
+
+    targetWords.forEach((tw) => {
+      const ok = spokenSet.has(tw) || spokenWords.some((sw) => sw.startsWith(tw.slice(0, Math.max(3, tw.length - 1))));
+      if (ok) matched++;
+      const span = document.createElement('span');
+      span.className = 'token-pill ' + (ok ? 'ok' : 'miss');
+      span.textContent = ok ? `✓ ${tw}` : `✗ ${tw}`;
+      tokenBox.appendChild(span);
+    });
+    tokenBox.hidden = false;
+
+    const ratio = targetWords.length ? matched / targetWords.length : 0;
+    if (ratio >= 0.85) {
+      setBubble(`太棒了！辨識結果：「${transcript}」— 發音很清楚！`, 'good');
+    } else if (ratio > 0) {
+      setBubble(`接近了！辨識結果：「${transcript}」— 可再聽一次標準音加強標紅的字。`, 'warn');
+    } else {
+      setBubble(`聽起來像是：「${transcript}」— 建議放慢 0.75x 再聽一次標準音後重試。`, 'warn');
+    }
+  }
+
+  function stopSpeakingAndRecording() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (state.recognition) {
+      try { state.recognition.stop(); } catch (_) {}
+      state.recognition = null;
+    }
+    if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+      try { state.mediaRecorder.stop(); } catch (_) {}
+    }
+    state.isRecording = false;
+    el('btn-mic').classList.remove('recording');
+    el('mic-label').textContent = '按一下，唸出來';
+  }
+
+  async function toggleMic() {
+    if (state.isRecording) {
+      stopSpeakingAndRecording();
+      return;
+    }
+
+    window.speechSynthesis && window.speechSynthesis.cancel();
+    clearUserRecording();
+    state.isRecording = true;
+    el('btn-mic').classList.add('recording');
+    el('mic-label').textContent = '聆聽中…（點一下結束）';
+    setBubble('請清晰唸出畫面上的英文…', 'listening');
+
+    // 1. Start audio recording for "聽我自己"
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        state.audioChunks = [];
+        const mr = new MediaRecorder(stream);
+        state.mediaRecorder = mr;
+        mr.ondataavailable = (e) => { if (e.data.size > 0) state.audioChunks.push(e.data); };
+        mr.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          if (state.audioChunks.length) {
+            const blob = new Blob(state.audioChunks, { type: mr.mimeType || 'audio/webm' });
+            state.userAudioUrl = URL.createObjectURL(blob);
+            el('btn-hear-me').disabled = false;
+          }
+        };
+        mr.start();
+      } catch (err) {
+        setBubble('無法存取麥克風（請確認瀏覽器已允許麥克風權限），仍可先聽標準音跟讀！', 'warn');
+        stopSpeakingAndRecording();
+        return;
+      }
+    }
+
+    // 2. Start Web Speech Recognition if available
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRec) {
+      const rec = new SpeechRec();
+      rec.lang = state.accent;
+      rec.interimResults = false;
+      rec.maxAlternatives = 3;
+      state.recognition = rec;
+
+      let gotResult = false;
+      rec.onresult = (event) => {
+        gotResult = true;
+        const transcript = event.results[0][0].transcript;
+        evaluateSpoken(transcript);
+      };
+      rec.onerror = (e) => {
+        if (!gotResult && e.error !== 'aborted') {
+          setBubble('錄音完成！可點「聽我自己」比對標準音。（語音辨識：' + e.error + '）', 'warn');
+        }
+      };
+      rec.onend = () => {
+        if (!gotResult && state.isRecording) {
+          setBubble('沒有偵測到語音，請再按一次麥克風並靠近麥克風唸出來。', 'warn');
+        }
+        stopSpeakingAndRecording();
+      };
+      try {
+        rec.start();
+      } catch (_) {
+        stopSpeakingAndRecording();
+      }
+    } else {
+      // Fallback: 4-second recording without SpeechRecognition
+      setTimeout(() => {
+        if (state.isRecording) {
+          stopSpeakingAndRecording();
+          setBubble('已錄製完成！點選「🎧 聽我自己」即可對照標準音。', 'good');
+        }
+      }, 4000);
+    }
+  }
+
+  // Reader View
+  const READER_PATTERNS = ALL_ITEMS
+    .map((item) => {
+      const w = item.word;
+      let regexStr;
+      if (w === "take the wind out of someone's sails") {
+        regexStr = "take the wind out of \\[Lai Ching-te's\\] re-election sails";
+      } else if (w === 'dodge their worst nightmare') {
+        regexStr = 'dodged their worst nightmare';
+      } else if (w === 'fend off') {
+        regexStr = 'fend(?:ed|s|ing)? off';
+      } else if (w === 'mount a campaign') {
+        regexStr = 'mount an innovative campaign';
+      } else if (w.includes(' ')) {
+        regexStr = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      } else {
+        const stem = w.endsWith('e') ? w.slice(0, -1) + '(?:e|ed|es|ing|s)?' : w + '(?:s|es|ed|ing)?';
+        regexStr = `\\b${stem}\\b`;
+      }
+      return { id: item.id, regex: new RegExp(regexStr, 'gi') };
+    })
+    .sort((a, b) => b.regex.source.length - a.regex.source.length);
+
+  function annotateParagraph(text) {
+    // Non-overlapping token replacement
+    const matches = [];
+    READER_PATTERNS.forEach(({ id, regex }) => {
+      regex.lastIndex = 0;
+      let m;
+      while ((m = regex.exec(text)) !== null) {
+        const start = m.index;
+        const end = start + m[0].length;
+        if (!matches.some((x) => !(end <= x.start || start >= x.end))) {
+          matches.push({ start, end, text: m[0], id });
+        }
+      }
+    });
+    matches.sort((a, b) => a.start - b.start);
+
+    let out = '';
+    let cursor = 0;
+    matches.forEach((m) => {
+      out += text.slice(cursor, m.start);
+      out += `<span class="hl-word" data-id="${m.id}">${m.text}</span>`;
+      cursor = m.end;
+    });
+    out += text.slice(cursor);
+    return out;
+  }
+
+  function renderReader() {
+    const box = el('para-list');
+    box.innerHTML = '';
+    PARAGRAPHS.forEach((p, idx) => {
+      const card = document.createElement('article');
+      card.className = 'para-card';
+      card.id = `para-${idx}`;
+      card.innerHTML = `
+        <div class="para-top">
+          <span class="para-num">第 ${idx + 1} 段</span>
+          <div class="para-btns">
+            <button class="mini-speak" data-play="${idx}" type="button">🔊 朗讀這段</button>
+            <button class="mini-speak" data-shadow="${idx}" type="button">🎙️ 帶入跟讀</button>
+          </div>
+        </div>
+        <p class="para-en">${annotateParagraph(p.en)}</p>
+        <p class="para-zh ${state.showZh ? '' : 'hidden'}">${p.zh}</p>
+      `;
+      box.appendChild(card);
+    });
+
+    box.querySelectorAll('[data-play]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.play);
+        stopPlayAll();
+        highlightPara(idx);
+        speakText(PARAGRAPHS[idx].en, () => highlightPara(-1));
+      });
+    });
+
+    box.querySelectorAll('[data-shadow]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.shadow);
+        stopPlayAll();
+        const firstSentence = PARAGRAPHS[idx].en.split(/(?<=[.!?])\s+/)[0];
+        state.customItem = {
+          id: `para-${idx}`,
+          word: firstSentence,
+          ipa: '',
+          pos: `第 ${idx + 1} 段跟讀`,
+          cat: '文章跟讀',
+          zh: PARAGRAPHS[idx].zh,
+          morpheme: '',
+          exampleEn: '',
+          isCustom: true,
+        };
+        state.subtab = 'custom';
+        switchMode('coach');
+        selectItem(state.customItem, false);
+      });
+    });
+
+    box.querySelectorAll('.hl-word').forEach((span) => {
+      span.addEventListener('click', () => {
+        const item = ALL_ITEMS.find((x) => x.id === span.dataset.id);
+        if (item) openPopover(item);
+      });
+    });
+  }
+
+  function highlightPara(idx) {
+    document.querySelectorAll('.para-card').forEach((c, i) => {
+      c.classList.toggle('speaking', i === idx);
+    });
+  }
+
+  function playFromPara(idx) {
+    if (idx >= PARAGRAPHS.length) {
+      stopPlayAll();
+      return;
+    }
+    state.playAllIdx = idx;
+    highlightPara(idx);
+    const node = el(`para-${idx}`);
+    node && node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    speakText(PARAGRAPHS[idx].en, () => {
+      if (state.playAllIdx === idx) playFromPara(idx + 1);
+    });
+  }
+
+  function stopPlayAll() {
+    state.playAllIdx = -1;
+    window.speechSynthesis && window.speechSynthesis.cancel();
+    highlightPara(-1);
+    el('btn-play-all').hidden = false;
+    el('btn-stop-all').hidden = true;
+  }
+
+  // Popover
+  let activePopItem = null;
+  function openPopover(item) {
+    activePopItem = item;
+    el('pop-word').textContent = item.word;
+    el('pop-ipa').textContent = `${item.ipa}  ${item.pos}`;
+    el('pop-zh').textContent = item.zh;
+    el('pop-morph').textContent = item.morpheme ? `字根／結構：${item.morpheme}` : item.tip || '';
+    el('popover-backdrop').hidden = false;
+  }
+  function closePopover() {
+    el('popover-backdrop').hidden = true;
+  }
+
+  // Quiz View
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startQuiz() {
+    const pool = shuffle(ALL_ITEMS).slice(0, 10);
+    state.quizQuestions = pool.map((target, idx) => {
+      const sameTypePool = (VOCAB.includes(target) ? VOCAB : PHRASES).filter((x) => x.id !== target.id);
+      const distractors = shuffle(sameTypePool).slice(0, 3);
+      const options = shuffle([target, ...distractors]);
+      const isCloze = idx % 2 === 1 && target.exampleEn;
+      return { target, options, isCloze };
+    });
+    state.quizIdx = 0;
+    state.quizScore = 0;
+    state.quizAnswered = false;
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const total = state.quizQuestions.length;
+    el('quiz-score').textContent = `目前得分：${state.quizScore} / ${total}`;
+
+    if (state.quizIdx >= total) {
+      el('quiz-counter').textContent = '測驗完成！';
+      el('quiz-progress-fill').style.width = '100%';
+      const pct = Math.round((state.quizScore / total) * 100);
+      el('quiz-body').innerHTML = `
+        <div style="text-align:center; padding: 18px 0;">
+          <div style="font-size:44px; font-weight:700; color: var(--accent); margin-bottom: 8px;">${pct} 分</div>
+          <p style="font-size:16px; margin-bottom: 20px;">你答對了 ${state.quizScore} / ${total} 題！${pct >= 80 ? '新聞英文掌握度非常高！' : '建議回到單字教練再複習幾遍發音與原句！'}</p>
+          <button id="btn-retry-quiz" class="mic" style="margin:0;" type="button">🔄 再測一次（重新出題）</button>
+        </div>
+      `;
+      el('btn-retry-quiz').addEventListener('click', startQuiz);
+      return;
+    }
+
+    const q = state.quizQuestions[state.quizIdx];
+    state.quizAnswered = false;
+    el('quiz-counter').textContent = `第 ${state.quizIdx + 1} / ${total} 題`;
+    el('quiz-progress-fill').style.width = `${((state.quizIdx + 1) / total) * 100}%`;
+
+    let promptHtml = '';
+    let subHtml = '';
+    if (q.isCloze) {
+      const blanked = highlightInSentence(q.target.exampleEn, q.target.word).replace(/<mark>.*?<\/mark>/gi, '________');
+      promptHtml = `克漏字填空：${blanked}`;
+      subHtml = `中文提示：${q.target.exampleZh}`;
+    } else {
+      promptHtml = `請問「${q.target.zh}」對應哪一個新聞英文單字／片語？`;
+      subHtml = q.target.morpheme ? `結構線索：${q.target.morpheme}` : '';
+    }
+
+    el('quiz-body').innerHTML = `
+      <div class="quiz-prompt">${promptHtml}</div>
+      <div class="quiz-sub">${subHtml}</div>
+      <div class="quiz-options" id="quiz-opts"></div>
+      <div id="quiz-explain" class="quiz-explain" hidden></div>
+      <div class="quiz-footer">
+        <button id="btn-quiz-next" class="btn-outline active" type="button" hidden>下一題 ›</button>
+      </div>
+    `;
+
+    const optsBox = el('quiz-opts');
+    q.options.forEach((opt) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-opt';
+      btn.textContent = opt.word;
+      btn.addEventListener('click', () => {
+        if (state.quizAnswered) return;
+        state.quizAnswered = true;
+        const isCorrect = opt.id === q.target.id;
+        if (isCorrect) state.quizScore++;
+        el('quiz-score').textContent = `目前得分：${state.quizScore} / ${total}`;
+
+        optsBox.querySelectorAll('button').forEach((b, i) => {
+          b.disabled = true;
+          const o = q.options[i];
+          if (o.id === q.target.id) b.classList.add('correct');
+          else if (o.id === opt.id) b.classList.add('wrong');
+        });
+
+        const exp = el('quiz-explain');
+        exp.hidden = false;
+        exp.innerHTML = `<strong>${isCorrect ? '✅ 答對了！' : '❌ 正確答案是：' + q.target.word}</strong>（${q.target.ipa}）— ${q.target.zh}<br><span style="color:var(--muted)">原句：${q.target.exampleEn}</span>`;
+        speakText(q.target.word);
+        el('btn-quiz-next').hidden = false;
+      });
+      optsBox.appendChild(btn);
+    });
+
+    el('btn-quiz-next').addEventListener('click', () => {
+      state.quizIdx++;
+      renderQuiz();
+    });
+  }
+
+  // Mode Switching
+  function switchMode(mode) {
+    stopPlayAll();
+    stopSpeakingAndRecording();
+    state.mode = mode;
+    document.querySelectorAll('.mode-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.mode === mode);
+    });
+    el('view-coach').hidden = mode !== 'coach';
+    el('view-reader').hidden = mode !== 'reader';
+    el('view-quiz').hidden = mode !== 'quiz';
+    if (mode === 'quiz' && state.quizQuestions.length === 0) startQuiz();
+  }
+
+  // Event Wiring
+  document.querySelectorAll('.mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+  });
+
+  document.querySelectorAll('.sub-tabs button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.subtab = btn.dataset.subtab;
+      if (state.subtab === 'vocab' && !VOCAB.some((v) => v.id === state.currentItem.id)) {
+        selectItem(getVisibleList()[0]);
+      } else if (state.subtab === 'phrases' && !PHRASES.some((p) => p.id === state.currentItem.id)) {
+        selectItem(PHRASES[0]);
+      } else {
+        renderSidebar();
+      }
+    });
+  });
+
+  el('accent-gb').addEventListener('click', () => {
+    state.accent = 'en-GB';
+    el('accent-gb').classList.add('active');
+    el('accent-us').classList.remove('active');
+  });
+  el('accent-us').addEventListener('click', () => {
+    state.accent = 'en-US';
+    el('accent-us').classList.add('active');
+    el('accent-gb').classList.remove('active');
+  });
+  el('rate-normal').addEventListener('click', () => {
+    state.rate = 1.0;
+    el('rate-normal').classList.add('active');
+    el('rate-slow').classList.remove('active');
+  });
+  el('rate-slow').addEventListener('click', () => {
+    state.rate = 0.75;
+    el('rate-slow').classList.add('active');
+    el('rate-normal').classList.remove('active');
+  });
+
+  el('btn-mic').addEventListener('click', toggleMic);
+  el('btn-hear-coach').addEventListener('click', () => speakText(state.currentItem.word));
+  el('btn-hear-sentence').addEventListener('click', () => {
+    if (state.currentItem.exampleEn) speakText(state.currentItem.exampleEn);
+  });
+  el('btn-hear-me').addEventListener('click', () => {
+    if (state.userAudioUrl) new Audio(state.userAudioUrl).play();
+  });
+
+  el('btn-next').addEventListener('click', () => {
+    const list = getVisibleList();
+    if (!list.length) return;
+    const idx = list.findIndex((x) => x.id === state.currentItem.id);
+    selectItem(list[(idx + 1) % list.length]);
+  });
+  el('btn-prev').addEventListener('click', () => {
+    const list = getVisibleList();
+    if (!list.length) return;
+    const idx = list.findIndex((x) => x.id === state.currentItem.id);
+    selectItem(list[(idx - 1 + list.length) % list.length]);
+  });
+
+  el('btn-random-vocab').addEventListener('click', () => {
+    const list = getVisibleList();
+    const pick = list[Math.floor(Math.random() * list.length)];
+    selectItem(pick, true);
+  });
+  el('btn-random-phrase').addEventListener('click', () => {
+    const pick = PHRASES[Math.floor(Math.random() * PHRASES.length)];
+    selectItem(pick, true);
+  });
+
+  el('btn-master').addEventListener('click', () => {
+    if (state.currentItem.isCustom) return;
+    const id = state.currentItem.id;
+    if (state.mastered.has(id)) state.mastered.delete(id);
+    else state.mastered.add(id);
+    saveMastered();
+    renderSidebar();
+    renderCard();
+  });
+
+  el('custom-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = el('custom-input').value.trim();
+    if (!val) return;
+    state.customItem = {
+      id: 'custom-' + Date.now(),
+      word: val,
+      ipa: '',
+      pos: '自訂',
+      cat: '自訂練習',
+      zh: '點選「聽標準音」或按下麥克風跟讀練習',
+      morpheme: '',
+      exampleEn: '',
+      isCustom: true,
+    };
+    selectItem(state.customItem, true);
+  });
+
+  // Reader toolbar
+  el('btn-toggle-zh').addEventListener('click', () => {
+    state.showZh = !state.showZh;
+    el('btn-toggle-zh').classList.toggle('active', state.showZh);
+    el('btn-toggle-zh').textContent = state.showZh ? '顯示中文翻譯' : '已隱藏中文（點擊顯示）';
+    document.querySelectorAll('.para-zh').forEach((n) => n.classList.toggle('hidden', !state.showZh));
+  });
+  el('btn-play-all').addEventListener('click', () => {
+    el('btn-play-all').hidden = true;
+    el('btn-stop-all').hidden = false;
+    playFromPara(0);
+  });
+  el('btn-stop-all').addEventListener('click', stopPlayAll);
+
+  // Popover events
+  el('pop-close').addEventListener('click', closePopover);
+  el('popover-backdrop').addEventListener('click', (e) => {
+    if (e.target === el('popover-backdrop')) closePopover();
+  });
+  el('pop-hear').addEventListener('click', () => {
+    if (activePopItem) speakText(activePopItem.word);
+  });
+  el('pop-practice').addEventListener('click', () => {
+    if (!activePopItem) return;
+    const item = activePopItem;
+    closePopover();
+    state.subtab = VOCAB.some((v) => v.id === item.id) ? 'vocab' : 'phrases';
+    if (state.subtab === 'vocab') state.cat = '全部';
+    switchMode('coach');
+    selectItem(item, true);
+  });
+
+  // Init
+  updateProgressPill();
+  renderSidebar();
+  renderCard();
+  renderReader();
+})();
+</script>
+</body>
+</html>

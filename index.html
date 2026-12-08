@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="英文學習教練">
+<meta name="theme-color" content="#f7f6f2">
+<title>我的英文互動學習站｜English Coach</title>
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --soft: #f1efe9;
+    --border: #e5e1d8;
+    --border2: #d3cdc0;
+    --text: #1c1b18;
+    --muted: #68645c;
+    --accent: #2c5282;
+    --accent-soft: #ebf3fc;
+    --coral: #c84b31;
+    --coral-soft: #fdf0ed;
+    --green: #227a4c;
+    --green-soft: #eaf7f0;
+    --r: 18px;
+    --shadow: 0 8px 26px rgba(28, 27, 24, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+  .hero {
+    padding: 28px 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(22px, 5vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .stats-pill {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 6px 13px;
+    border-radius: 999px;
+  }
+
+  .toolbar {
+    margin: 20px 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-box {
+    flex: 1 1 240px;
+    max-width: 360px;
+    padding: 10px 14px;
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    background: var(--surface);
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+  }
+  .search-box:focus { border-color: var(--accent); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .tag-btn.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+    margin-bottom: 42px;
+  }
+  .lesson-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .lesson-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .source-badge {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--coral);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .date-text {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .lesson-card h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .en-sub {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .mini-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    background: var(--soft);
+    color: var(--text);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .cta {
+    margin-top: 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer {
+    text-align: center;
+    padding: 0 18px 36px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div>
+      <h1>🎧 我的英文互動學習站</h1>
+      <p>新聞精讀、字根拆解、口說跟讀與隨堂測驗 — 手機隨時練英文</p>
+    </div>
+    <span id="lesson-count" class="stats-pill">共 1 篇互動教材</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <input id="search" class="search-box" type="search" placeholder="搜尋文章標題、關鍵字或主題…">
+    <div id="tags" class="tag-row"></div>
+  </div>
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty" hidden>找不到符合條件的課程。</div>
+</main>
+
+<footer>
+  手機開啟後可點瀏覽器「加入主畫面」，像 App 一樣快速複習 ｜ Hosted on GitHub Pages
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const LESSONS = [
+    {
+      title: 'BBC 新聞：台灣在野黨擊退北京批評者，保住台北市長寶座',
+      enTitle: "Taiwan's opposition fends off Beijing critic to hold Taipei mayoralty",
+      source: 'BBC News',
+      date: '2026-12-08',
+      category: '新聞英文',
+      href: './lessons/2026-12-08-bbc-taiwan-election.html',
+      highlights: ['22 核心單字', '9 重點片語', '18 段精讀跟讀', '10 題隨堂測驗'],
+      keywords: 'bbc taiwan election taipei concede fend off 選舉 政治 單字 發音'
+    }
+  ];
+
+  const categories = ['全部', ...new Set(LESSONS.map((l) => l.category))];
+  let activeCat = '全部';
+  let query = '';
+
+  const tagsEl = document.getElementById('tags');
+  const gridEl = document.getElementById('grid');
+  const emptyEl = document.getElementById('empty');
+  const countEl = document.getElementById('lesson-count');
+
+  function renderTags() {
+    tagsEl.innerHTML = '';
+    categories.forEach((cat) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tag-btn' + (activeCat === cat ? ' active' : '');
+      btn.textContent = cat;
+      btn.addEventListener('click', () => {
+        activeCat = cat;
+        renderTags();
+        renderGrid();
+      });
+      tagsEl.appendChild(btn);
+    });
+  }
+
+  function renderGrid() {
+    const q = query.trim().toLowerCase();
+    const list = LESSONS.filter((l) => {
+      const matchCat = activeCat === '全部' || l.category === activeCat;
+      const matchQ = !q || (l.title + ' ' + l.enTitle + ' ' + l.keywords).toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+
+    countEl.textContent = `共 ${LESSONS.length} 篇互動教材`;
+    gridEl.innerHTML = '';
+    emptyEl.hidden = list.length > 0;
+
+    list.forEach((l) => {
+      const a = document.createElement('a');
+      a.className = 'lesson-card';
+      a.href = l.href;
+      a.innerHTML = `
+        <div class="card-meta">
+          <span class="source-badge">${l.source}</span>
+          <span class="date-text">${l.date}</span>
+        </div>
+        <h2>${l.title}</h2>
+        <p class="en-sub">${l.enTitle}</p>
+        <div class="pill-list">
+          ${l.highlights.map((h) => `<span class="mini-pill">${h}</span>`).join('')}
+        </div>
+        <div class="cta"><span>開始互動練習</span><span>→</span></div>
+      `;
+      gridEl.appendChild(a);
+    });
+  }
+
+  document.getElementById('search').addEventListener('input', (e) => {
+    query = e.target.value;
+    renderGrid();
+  });
+
+  renderTags();
+  renderGrid();
+})();
+</script>
+</body>
+</html>
