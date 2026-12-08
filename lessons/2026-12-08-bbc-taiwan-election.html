@@ -118,6 +118,39 @@
     background: var(--accent);
     color: #fff;
   }
+  .voice-select {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 10px;
+    max-width: 170px;
+    outline: none;
+    cursor: pointer;
+  }
+  .rhythm-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--coral);
+    margin-bottom: 6px;
+  }
+  .beat-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--coral);
+    display: inline-block;
+    animation: beatPop 0.7s infinite alternate;
+  }
+  @keyframes beatPop {
+    from { transform: scale(0.8); opacity: 0.5; }
+    to { transform: scale(1.3); opacity: 1; }
+  }
   .progress-pill {
     font-size: 12px;
     font-weight: 600;
@@ -785,6 +818,13 @@
         <button id="accent-gb" class="active" type="button">🇬🇧 BBC 英式</button>
         <button id="accent-us" type="button">🇺🇸 美式</button>
       </div>
+      <div class="pill-toggle" role="group" aria-label="語氣風格">
+        <button id="vibe-lively" class="active" type="button">✨ 活潑朝氣</button>
+        <button id="vibe-anchor" type="button">🎙️ 沉穩主播</button>
+      </div>
+      <select id="voice-select" class="voice-select" aria-label="選擇語音聲線" title="切換語音聲線">
+        <option value="auto">🗣️ 自動推薦聲線</option>
+      </select>
       <div class="pill-toggle" role="group" aria-label="語速選擇">
         <button id="rate-normal" class="active" type="button">1.0x</button>
         <button id="rate-slow" type="button">0.75x 慢速</button>
@@ -856,7 +896,7 @@
 
       <div id="card-morpheme" class="morpheme-box"></div>
 
-      <p id="bubble" class="feedback">先按「聽標準音」，再按紅色麥克風唸出來試試看！</p>
+      <p id="bubble" class="feedback">Ready？先聽一次活潑示範，抓準重音節奏，再按下麥克風大聲唸出來！</p>
       <div id="match-tokens" class="match-tokens" hidden></div>
 
       <div>
@@ -869,7 +909,8 @@
       </div>
 
       <div class="actions">
-        <button id="btn-hear-coach" type="button">🔊 聽標準音</button>
+        <button id="btn-hear-coach" type="button">🔊 活潑唸一次</button>
+        <button id="btn-hear-rhythm" type="button">🥁 慢→快節奏唸</button>
         <button id="btn-hear-me" type="button" disabled>🎧 聽我自己</button>
         <button id="btn-prev" type="button">‹ 上一個</button>
         <button id="btn-next" type="button">下一個 ›</button>
@@ -1282,6 +1323,9 @@
     customItem: null,
     accent: 'en-GB',
     rate: 1.0,
+    vibe: 'lively',
+    selectedVoiceUri: 'auto',
+    speakRunId: 0,
     showZh: true,
     mastered: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')),
     isRecording: false,
@@ -1316,33 +1360,187 @@
 
   function saveMastered() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.mastered]));
-    updateProgressPill();
+    populateVoices();
+  updateProgressPill();
   }
 
   function updateProgressPill() {
     el('progress-pill').textContent = `已熟練 ${state.mastered.size} / ${ALL_ITEMS.length}`;
   }
 
-  // TTS Helper
-  function speakText(text, onEnd) {
+  // Upbeat Web Audio chime for lively feedback
+  function playChime(kind = 'good') {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const notes = kind === 'good' ? [523.25, 659.25, 783.99] : [392, 440];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        const t0 = ctx.currentTime + idx * 0.085;
+        gain.gain.setValueAtTime(0.001, t0);
+        gain.gain.exponentialRampToValueAtTime(0.09, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.2);
+      });
+    } catch (_) {}
+  }
+
+  // Smart voice scoring: prefer bright, natural, energetic voices
+  function scoreVoice(v, targetAccent) {
+    const lang = (v.lang || '').toLowerCase();
+    const name = (v.name || '').toLowerCase();
+    const acc = targetAccent.toLowerCase();
+    let score = 0;
+    if (lang === acc || lang.replace('_', '-') === acc) score += 100;
+    else if (lang.startsWith(acc.slice(0, 2))) score += 40;
+    else return -1;
+
+    if (/natural|neural|online|enhanced|premium/.test(name)) score += 60;
+    if (/sonia|libby|maisie|aria|jenny|ava|zoe|samantha|serena|google uk english female|google us english/.test(name)) score += 45;
+    if (/female|woman/.test(name)) score += 12;
+    if (/espeak|compact/.test(name)) score -= 40;
+    return score;
+  }
+
+  function populateVoices() {
+    if (!('speechSynthesis' in window)) return;
+    const sel = el('voice-select');
+    if (!sel) return;
+    const voices = window.speechSynthesis.getVoices().filter((v) => (v.lang || '').toLowerCase().startsWith('en'));
+    const prev = state.selectedVoiceUri;
+    sel.innerHTML = '<option value="auto">🗣️ 自動精選（最有朝氣）</option>';
+    const sorted = [...voices].sort((a, b) => scoreVoice(b, state.accent) - scoreVoice(a, state.accent));
+    sorted.forEach((v) => {
+      const opt = document.createElement('option');
+      opt.value = v.voiceURI;
+      const cleanName = v.name.replace(/Microsoft |Google |Online \(Natural\)/gi, '').trim();
+      opt.textContent = `${cleanName} (${v.lang})`;
+      sel.appendChild(opt);
+    });
+    if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
+    else { sel.value = 'auto'; state.selectedVoiceUri = 'auto'; }
+  }
+
+  function pickVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return null;
+    if (state.selectedVoiceUri && state.selectedVoiceUri !== 'auto') {
+      const exact = voices.find((v) => v.voiceURI === state.selectedVoiceUri);
+      if (exact) return exact;
+    }
+    const ranked = voices
+      .map((v) => ({ v, s: scoreVoice(v, state.accent) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s);
+    return ranked.length ? ranked[0].v : null;
+  }
+
+  // Split text into rhythmic breath chunks so speech has crisp cadence & pauses
+  function splitRhythmicChunks(text) {
+    const clean = text.replace(/\s+/g, ' ').trim();
+    if (clean.length <= 36) return [{ text: clean, pause: 0, energy: 1 }];
+    const raw = clean.match(/[^,.;:!?—]+[,.;:!?—]?/g) || [clean];
+    const chunks = [];
+    raw.forEach((seg) => {
+      const s = seg.trim();
+      if (!s) return;
+      // Merge very short fragments with previous chunk unless sentence ended
+      if (chunks.length && s.length < 14 && !/[.!?]$/.test(chunks[chunks.length - 1].text)) {
+        chunks[chunks.length - 1].text += ' ' + s;
+      } else {
+        chunks.push({ text: s, pause: 180, energy: 1 });
+      }
+    });
+    return chunks.map((c, idx) => {
+      const endChar = c.text.slice(-1);
+      let pause = 175;
+      if (/[.!?]/.test(endChar)) pause = 340;
+      else if (/[;:]/.test(endChar)) pause = 240;
+      else if (/[,—]/.test(endChar)) pause = 165;
+      const isHighlight = idx === 0 || /["“!?]/.test(c.text);
+      return { text: c.text, pause, energy: isHighlight ? 1.04 : 1.0 };
+    });
+  }
+
+  function cancelSpeech() {
+    state.speakRunId++;
+    cancelSpeech();
+  }
+
+  // Lively & Rhythmic TTS Helper
+  function speakText(text, onEnd, customOpts = {}) {
     if (!('speechSynthesis' in window)) {
       setBubble('此瀏覽器不支援語音合成功能。', 'warn');
       return;
     }
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = state.accent;
-    utter.rate = state.rate;
+    cancelSpeech();
+    const runId = state.speakRunId;
+    const isLively = state.vibe === 'lively';
+    const baseRate = customOpts.rate || (isLively ? Math.min(1.25, state.rate * 1.05) : state.rate * 0.96);
+    const basePitch = customOpts.pitch || (isLively ? 1.12 : 0.98);
+    const voice = pickVoice();
 
-    const voices = window.speechSynthesis.getVoices();
-    const preferred = voices.find((v) => v.lang.toLowerCase().startsWith(state.accent.toLowerCase()));
-    if (preferred) utter.voice = preferred;
-    if (onEnd) utter.onend = onEnd;
-    window.speechSynthesis.speak(utter);
+    const chunks = isLively && !customOpts.singleChunk
+      ? splitRhythmicChunks(text)
+      : [{ text, pause: 0, energy: 1 }];
+
+    let idx = 0;
+    function nextChunk() {
+      if (runId !== state.speakRunId) return;
+      if (idx >= chunks.length) {
+        if (onEnd) onEnd();
+        return;
+      }
+      const ch = chunks[idx++];
+      const utter = new SpeechSynthesisUtterance(ch.text);
+      utter.lang = voice ? voice.lang : state.accent;
+      if (voice) utter.voice = voice;
+      // Subtle rhythmic cadence variation across phrases
+      const cadenceOffset = isLively ? ((idx % 2 === 1 ? 0.04 : -0.02) * ch.energy) : 0;
+      utter.rate = Math.max(0.55, Math.min(1.4, baseRate * (ch.energy > 1 ? 1.02 : 1.0)));
+      utter.pitch = Math.max(0.8, Math.min(1.35, basePitch + cadenceOffset));
+      utter.onend = () => {
+        if (runId !== state.speakRunId) return;
+        if (idx < chunks.length && ch.pause > 0) {
+          setTimeout(nextChunk, ch.pause);
+        } else {
+          nextChunk();
+        }
+      };
+      utter.onerror = () => {
+        if (runId === state.speakRunId && onEnd) onEnd();
+      };
+      window.speechSynthesis.speak(utter);
+    }
+    nextChunk();
+  }
+
+  // Coach Rhythm Drill: Slow beat (0.72x) -> pause -> Lively normal beat (1.06x)
+  function speakRhythmDrill(text) {
+    if (!('speechSynthesis' in window)) return;
+    setBubble('🥁 節奏示範：先慢速聽清楚重音 → 停一拍 → 活潑加速唸一次！', 'listening');
+    const runIdBefore = state.speakRunId + 1;
+    speakText(text, () => {
+      if (state.speakRunId !== runIdBefore) return;
+      setTimeout(() => {
+        if (state.speakRunId !== runIdBefore) return;
+        speakText(text, () => {
+          setBubble('輪到你囉！抓準剛才的節奏，按下紅色麥克風大聲唸出來！✨', 'good');
+        }, { rate: 1.06, pitch: 1.15, singleChunk: true });
+      }, 360);
+    }, { rate: 0.72, pitch: 1.06, singleChunk: true });
   }
 
   if ('speechSynthesis' in window) {
-    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = populateVoices;
+    setTimeout(populateVoices, 150);
   }
 
   // Feedback bubble
@@ -1492,7 +1690,7 @@
       ctxBox.hidden = true;
     }
 
-    setBubble('先按「聽標準音」，再按紅色麥克風唸出來試試看！');
+    setBubble('Ready？先聽一次活潑示範，抓準重音節奏，再大聲唸出來！✨');
   }
 
   // Speech Comparison & Recording
@@ -1526,11 +1724,11 @@
 
     const ratio = targetWords.length ? matched / targetWords.length : 0;
     if (ratio >= 0.85) {
-      setBubble(`太棒了！辨識結果：「${transcript}」— 發音很清楚！`, 'good');
+      playChime('good'); setBubble(`超讚！🔥 辨識結果：「${transcript}」— 咬字俐落又有朝氣！`, 'good');
     } else if (ratio > 0) {
-      setBubble(`接近了！辨識結果：「${transcript}」— 可再聽一次標準音加強標紅的字。`, 'warn');
+      setBubble(`很接近囉！💪 辨識結果：「${transcript}」— 點「🥁 慢→快節奏唸」加強標紅的字！`, 'warn');
     } else {
-      setBubble(`聽起來像是：「${transcript}」— 建議放慢 0.75x 再聽一次標準音後重試。`, 'warn');
+      setBubble(`聽起來像是：「${transcript}」— 別氣餒！點「🥁 慢→快節奏唸」抓準節奏再試一次！`, 'warn');
     }
   }
 
@@ -1554,7 +1752,7 @@
       return;
     }
 
-    window.speechSynthesis && window.speechSynthesis.cancel();
+    cancelSpeech();
     clearUserRecording();
     state.isRecording = true;
     el('btn-mic').classList.add('recording');
@@ -1759,7 +1957,7 @@
 
   function stopPlayAll() {
     state.playAllIdx = -1;
-    window.speechSynthesis && window.speechSynthesis.cancel();
+    cancelSpeech();
     highlightPara(-1);
     el('btn-play-all').hidden = false;
     el('btn-stop-all').hidden = true;
@@ -1859,7 +2057,7 @@
         if (state.quizAnswered) return;
         state.quizAnswered = true;
         const isCorrect = opt.id === q.target.id;
-        if (isCorrect) state.quizScore++;
+        if (isCorrect) { state.quizScore++; playChime('good'); }
         el('quiz-score').textContent = `目前得分：${state.quizScore} / ${total}`;
 
         optsBox.querySelectorAll('button').forEach((b, i) => {
@@ -1918,14 +2116,35 @@
 
   el('accent-gb').addEventListener('click', () => {
     state.accent = 'en-GB';
+    state.selectedVoiceUri = 'auto';
     el('accent-gb').classList.add('active');
     el('accent-us').classList.remove('active');
+    populateVoices();
   });
   el('accent-us').addEventListener('click', () => {
     state.accent = 'en-US';
+    state.selectedVoiceUri = 'auto';
     el('accent-us').classList.add('active');
     el('accent-gb').classList.remove('active');
+    populateVoices();
   });
+  el('vibe-lively').addEventListener('click', () => {
+    state.vibe = 'lively';
+    el('vibe-lively').classList.add('active');
+    el('vibe-anchor').classList.remove('active');
+    setBubble('已切換「✨ 活潑朝氣」模式：音調更有精神、斷句更有節奏！', 'good');
+  });
+  el('vibe-anchor').addEventListener('click', () => {
+    state.vibe = 'anchor';
+    el('vibe-anchor').classList.add('active');
+    el('vibe-lively').classList.remove('active');
+    setBubble('已切換「🎙️ 沉穩主播」模式：穩定清晰的新聞播報語氣。');
+  });
+  el('voice-select').addEventListener('change', (e) => {
+    state.selectedVoiceUri = e.target.value;
+    speakText(state.currentItem.word);
+  });
+  el('btn-hear-rhythm').addEventListener('click', () => speakRhythmDrill(state.currentItem.word));
   el('rate-normal').addEventListener('click', () => {
     state.rate = 1.0;
     el('rate-normal').classList.add('active');
