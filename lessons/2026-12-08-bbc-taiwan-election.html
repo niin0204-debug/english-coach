@@ -792,6 +792,180 @@
   }
   .quiz-footer { display: flex; justify-content: flex-end; gap: 10px; }
 
+
+  /* Grammar View */
+  .grammar-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 840px) {
+    .grammar-grid { grid-template-columns: 1fr; }
+  }
+  .grammar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .g-item-btn {
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 11px 13px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .g-item-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .g-item-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .g-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    gap: 6px;
+  }
+  .g-item-sub {
+    font-size: 11.5px;
+    opacity: 0.78;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .g-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 24px 22px;
+    box-shadow: var(--shadow);
+  }
+  .g-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .g-head h2 {
+    margin: 4px 0 0;
+    font-size: 21px;
+    line-height: 1.35;
+  }
+  .g-formula {
+    background: var(--accent-soft);
+    border: 1px solid rgba(44, 82, 130, 0.2);
+    color: var(--accent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .g-section {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .g-sec-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .g-en {
+    font-size: 15.5px;
+    line-height: 1.7;
+    margin: 0 0 6px;
+  }
+  .g-en mark {
+    background: #fde68a;
+    color: #1c1b18;
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-weight: 700;
+  }
+  .g-zh {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .g-explain-text {
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin: 0 0 8px;
+  }
+  .g-pitfall {
+    font-size: 13.5px;
+    background: var(--coral-soft);
+    color: var(--coral);
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-top: 8px;
+  }
+  .g-quiz-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 14px;
+  }
+  .g-quiz-q {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 12px;
+    line-height: 1.6;
+  }
+  .g-quiz-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 560px) {
+    .g-quiz-opts { grid-template-columns: 1fr; }
+  }
+  .g-opt-btn {
+    text-align: left;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 11px;
+    background: var(--surface);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .g-opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .g-opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .g-opt-btn.wrong { background: var(--coral-soft); border-color: var(--coral); color: var(--coral); }
+  .g-quiz-fb {
+    margin-top: 10px;
+    font-size: 13.5px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .g-nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    gap: 8px;
+  }
+
   footer {
     max-width: 1120px;
     margin: 0 auto 36px;
@@ -837,6 +1011,7 @@
 <nav class="mode-bar" aria-label="學習模式">
   <button class="mode-btn active" data-mode="coach" type="button">🎙️ 單字與片語發音教練</button>
   <button class="mode-btn" data-mode="reader" type="button">📰 文章精讀與跟讀</button>
+  <button class="mode-btn" data-mode="grammar" type="button">🧩 關鍵文法</button>
   <button class="mode-btn" data-mode="quiz" type="button">✍️ 隨堂測驗</button>
 </nav>
 
@@ -942,6 +1117,19 @@
       </div>
     </div>
     <div id="para-list" class="para-list"></div>
+  </section>
+
+
+  <!-- MODE 2.5: KEY GRAMMAR -->
+  <section id="view-grammar" class="grammar-grid" hidden>
+    <aside class="side" aria-label="關鍵文法清單">
+      <div class="label" style="margin-top:2px;">
+        <span>📰 文章 8 大關鍵文法</span>
+        <span id="grammar-progress" style="color:var(--green);">已過關 0 / 8</span>
+      </div>
+      <div id="grammar-list" class="grammar-list"></div>
+    </aside>
+    <section id="grammar-card" class="g-card" aria-live="polite"></section>
   </section>
 
   <!-- MODE 3: QUIZ -->
@@ -1311,9 +1499,174 @@
     }
   ];
 
+
+  const GRAMMAR = [
+    {
+      id: 'participle-clause',
+      title: '分詞構句（主動伴隨／時間動作）',
+      badge: '新聞高頻 · 精簡句型',
+      formula: 'V-ing ..., S + V（前後主詞相同）',
+      bbcEn: '<mark>Conceding defeat</mark>, he said: "There will be times we succeed, and there will be times we fail."',
+      bbcPlain: 'Conceding defeat, he said: "There will be times we succeed, and there will be times we fail."',
+      bbcZh: '在承認敗選時，他說：「我們有時會成功，有時會失敗。」（文中另一句：Speaking through tears, Chiang said... 也是相同結構！）',
+      explain: '當前後兩個動作由「同一個人」做出時，可把原本的副詞子句（When he conceded defeat, he said...）省去連接詞與重複主詞，主動動作直接改為 V-ing，讓文章與口說更有新聞俐落感。',
+      pitfall: '⚠️ 常見地雷：前後主詞一定要一致！如果寫成 "Conceding defeat, the crowd cheered." 會變成「群眾在承認敗選」，屬於錯誤的懸垂分詞。',
+      extraEn: '<mark>Checking his notes</mark>, the manager opened the meeting with a clear plan.',
+      extraPlain: 'Checking his notes, the manager opened the meeting with a clear plan.',
+      extraZh: '看著筆記，經理用一份清楚的計畫揭開會議序幕。',
+      quiz: {
+        q: '________ through tears at the event, the mayor thanked the residents for their support.',
+        options: ['Speaking', 'Spoke', 'Spoken', 'To speaking'],
+        answer: 0,
+        explain: '主詞 the mayor 是「主動」含淚致詞，因此用現在分詞 Speaking 構成主動分詞構句！'
+      }
+    },
+    {
+      id: 'would-have-been',
+      title: '與過去事實相反的假設（原本會是……）',
+      badge: '多益／雅思必考',
+      formula: '(If + S + had p.p.,) S + would / could have + p.p.',
+      bbcEn: 'A victory for Shen, a former civil defence activist, <mark>would have been</mark> a major upset.',
+      bbcPlain: 'A victory for Shen, a former civil defence activist, would have been a major upset.',
+      bbcZh: '前民防倡議者沈伯洋若能勝出，原本會是一場重大爆冷。',
+      explain: '新聞常用「名詞主詞（A victory for Shen）」暗藏 If 假設條件（＝ If Shen had won），再搭配 would have + p.p. 來評論「如果當初發生了，結果原本會如何（但實際沒發生）」。',
+      pitfall: '⚠️ 常見地雷：過去已經發生的結果不能只用 would be，必須用 would have + p.p.（過去完成式形態）才代表「與過去事實相反」。',
+      extraEn: 'Without your quick reminder, I <mark>would have missed</mark> the train.',
+      extraPlain: 'Without your quick reminder, I would have missed the train.',
+      extraZh: '要是沒有你的及時提醒，我剛才原本會錯過那班火車。',
+      quiz: {
+        q: 'Winning the district after three decades ________ a historic breakthrough for the party.',
+        options: ['will be', 'would have been', 'has been', 'is being'],
+        answer: 1,
+        explain: '選舉已經結束且結果並未發生，表達「當初原本會是一項歷史性突破」需用與過去事實相反的 would have been。'
+      }
+    },
+    {
+      id: 'with-o-ving',
+      title: 'With 附帶狀況結構（伴隨結果／背景）',
+      badge: '寫作加分句型',
+      formula: '主句, with + 受詞(O) + V-ing（主動）／ p.p.（被動）',
+      bbcEn: 'Shen said the outcome was still a "victory for democracy", <mark>with his Democratic Progressive Party (DPP) winning</mark> in areas seen as KMT strongholds.',
+      bbcPlain: 'Shen said the outcome was still a "victory for democracy", with his Democratic Progressive Party winning in areas seen as KMT strongholds.',
+      bbcZh: '沈伯洋表示這仍是「民主的勝利」，因為他所屬的民進黨在多個國民黨傳統鐵票區拿下勝選。',
+      explain: 'with + 名詞 + 分詞 用來自然帶出「伴隨發生的事實、原因或畫面」，不用硬拆兩句或重複 and。判斷補語時看名詞與動作的關係：DPP 主動「贏得」→ 用 winning；若為被動則用 p.p.（如 with the door locked）。',
+      pitfall: '⚠️ 常見地雷：with 是介系詞，後面不能直接接「主詞＋過去式動詞」（❌ with his party won），一定要改成非限定分詞（✅ with his party winning）！',
+      extraEn: 'She delivered the speech calmly, <mark>with thousands of supporters cheering</mark> below the stage.',
+      extraPlain: 'She delivered the speech calmly, with thousands of supporters cheering below the stage.',
+      extraZh: '她沉著地發表演說，台下有數千名支持者歡呼喝采。',
+      quiz: {
+        q: 'The company posted record revenue, with overseas sales ________ by 35% this year.',
+        options: ['grow', 'grew', 'growing', 'have grown'],
+        answer: 2,
+        explain: 'with 為介系詞，後面接「受詞 overseas sales + 主動分詞 growing」，表示伴隨發生的成長結果。'
+      }
+    },
+    {
+      id: 'emphatic-do',
+      title: '肯定句的強調助動詞 do / does / did',
+      badge: '口說語氣神器',
+      formula: 'S + do / does / did + 原形動詞（確實、的確）',
+      bbcEn: 'The DPP not winning in Taipei <mark>does "take the wind out of</mark> [Lai Ching-te\'s] re-election sails".',
+      bbcPlain: 'The DPP not winning in Taipei does take the wind out of Lai Ching-te\'s re-election sails.',
+      bbcZh: '民進黨未能拿下台北，確實「削弱了賴清德連任之路的氣勢」。',
+      explain: '這句一次考了兩個亮點：① 動名詞片語 "The DPP not winning in Taipei" 當主詞視為單數（否定 not 放在 V-ing 前面）；② 在肯定句加上 does + 原形動詞 take，用來強調「的確如此」，在辯論與新聞評論超有說服力！',
+      pitfall: '⚠️ 常見地雷：加了 does / did 之後，後面的動詞一定要回復「原形」（❌ does takes → ✅ does take）！',
+      extraEn: 'I know the schedule is tight, but this feature <mark>does make</mark> our product much easier to use.',
+      extraPlain: 'I know the schedule is tight, but this feature does make our product much easier to use.',
+      extraZh: '我知道時程很緊，但這個功能的確讓我們的產品好用許多。',
+      quiz: {
+        q: 'Although the survey is small, it ________ show a clear shift in young voters\' priorities.',
+        options: ['does', 'do', 'is', 'has'],
+        answer: 0,
+        explain: '主詞 it 為第三人稱單數，搭配強調助動詞 does + 原形動詞 show，表示「的確顯示出」。'
+      }
+    },
+    {
+      id: 'non-defining-rel',
+      title: '非限定關係子句（, which / , whose）',
+      badge: '長難句拆解必備',
+      formula: '先行詞, which / who / whose + N ...（逗號補充說明）',
+      bbcEn: 'The party lost in the central city of Taichung, <mark>whose outgoing KMT mayor</mark>, Lu Shiow-yen, had served a maximum eight years in office.',
+      bbcPlain: 'The party lost in the central city of Taichung, whose outgoing KMT mayor, Lu Shiow-yen, had served a maximum eight years in office.',
+      bbcZh: '該黨在中部大城台中敗選；台中市即將卸任的國民黨籍市長盧秀燕已做滿八年任期上限。',
+      explain: '英文新聞常在專有名詞（如 Taichung、the KMT）後加逗號，再用 which / whose 補充背景資訊。whose = 「該城市／該人的」，後面一定要緊接名詞（whose outgoing mayor）。',
+      pitfall: '⚠️ 常見地雷：有逗號的非限定子句「絕對不能用 that」！（❌ the KMT, that favours... → ✅ the KMT, which favours...）',
+      extraEn: 'We visited a coastal town, <mark>whose night market</mark> is famous for fresh seafood.',
+      extraPlain: 'We visited a coastal town, whose night market is famous for fresh seafood.',
+      extraZh: '我們造訪了一座海濱小鎮，那裡的夜市以新鮮海產聞名。',
+      quiz: {
+        q: 'The report focuses on Taipei, ________ housing prices have been a major issue for voters.',
+        options: ['which', 'that', 'whose', 'where'],
+        answer: 2,
+        explain: '空格後接名詞 housing prices，表達「台北的房價（its housing prices）」，因此用所有格關代 whose！'
+      }
+    },
+    {
+      id: 'reduced-pp',
+      title: '過去分詞片語後位修飾（省略關代＋be）',
+      badge: '閱讀提速關鍵',
+      formula: '名詞 + p.p. ...（＝ 名詞 + which is/was + p.p.）',
+      bbcEn: 'The DPP won in areas <mark>seen as KMT strongholds</mark>, ahead of the election <mark>scheduled for early 2028</mark>.',
+      bbcPlain: 'The DPP won in areas seen as KMT strongholds, ahead of the election scheduled for early 2028.',
+      bbcZh: '在預定於 2028 年初舉行的選舉之前，民進黨在多個被視為國民黨票倉的地區勝選。',
+      explain: '英文很喜歡把「被動的形容詞子句」壓縮成過去分詞直接放在名詞後面：areas (which are) seen as...、election (which is) scheduled for...。讀長句時只要看到名詞後緊接 p.p.，就當成「被……的」來理解！',
+      pitfall: '⚠️ 常見地雷：初學者容易把 seen / scheduled 誤認為整句的主要動詞（過去式），要記得先往後找真正的主動詞喔！',
+      extraEn: 'All proposals <mark>submitted before Friday</mark> will be reviewed next week.',
+      extraPlain: 'All proposals submitted before Friday will be reviewed next week.',
+      extraZh: '所有在週五前提交的提案都將於下週審查。',
+      quiz: {
+        q: 'The policy ________ by the city council last month has already improved bus punctuality.',
+        options: ['approving', 'approved', 'was approved', 'which approved'],
+        answer: 1,
+        explain: '整句已有主要動詞 has improved，因此這裡需要被動後位修飾（which was approved → 精簡為 approved）。'
+      }
+    },
+    {
+      id: 'passive-reporting',
+      title: '新聞客觀被動報導句型（被視為／普遍預期）',
+      badge: 'BBC 記者最愛用',
+      formula: 'S + be seen as + N / be considered + N / be widely expected to + V',
+      bbcEn: 'Incumbent DPP president Lai Ching-te <mark>is widely expected to run</mark> for a second term.',
+      bbcPlain: 'Incumbent DPP president Lai Ching-te is widely expected to run for a second term.',
+      bbcZh: '現任民進黨籍總統賴清德普遍預料將尋求連任。',
+      explain: '新聞與商業報告為了避免主觀武斷，常把 "People widely expect Lai to run" 改寫成被動式 "Lai is widely expected to run"。同家族高頻搭配還有：be seen as（被視為）、be viewed as（被看作）、be considered（被認為是）。',
+      pitfall: '⚠️ 常見地雷：be expected 後面接不定詞 to + V（✅ expected to run），而 be seen as 的 as 後面接名詞或 V-ing（✅ seen as a gauge）。',
+      extraEn: 'The new subway line <mark>is widely expected to cut</mark> commuting times in half.',
+      extraPlain: 'The new subway line is widely expected to cut commuting times in half.',
+      extraZh: '這條新捷運線普遍預料將使通勤時間減半。',
+      quiz: {
+        q: 'The quarterly report is widely ________ to boost investor confidence.',
+        options: ['expecting', 'expected', 'expect', 'expects'],
+        answer: 1,
+        explain: '「普遍預料將……」為固定被動句型 be widely expected to + V。'
+      }
+    },
+    {
+      id: 'contrast-addition',
+      title: '對比與累加連接（rather than / as well as + V-ing / Although）',
+      badge: '寫作邏輯必學',
+      formula: 'A rather than B（是 A 而非 B）｜ as well as + V-ing（以及／還……）',
+      bbcEn: 'This will jeopardise her chances of securing her party\'s nomination, <mark>as well as exacerbating</mark> party infighting.',
+      bbcPlain: 'This will jeopardise her chances of securing her party\'s nomination, as well as exacerbating party infighting.',
+      bbcZh: '這不僅會危及她爭取黨內提名的機會，還可能加劇黨內內鬥。',
+      explain: '文章裡出現三組超實用的邏輯轉折：① rather than（強調前者、否定後者：practical solutions rather than political noise）；② as well as + V-ing（除了前面之外，還累加了另一件事）；③ Although ..., ...（雖然……，但……，英文絕不加 but！）。',
+      pitfall: '⚠️ 常見地雷：中文習慣說「雖然……但是……」，但英文寫了 Although 就絕對不能再寫 but（❌ Although it rained, but we went. → ✅ Although it rained, we went.）。',
+      extraEn: 'Good habits improve your energy levels, <mark>as well as reducing</mark> daily stress.',
+      extraPlain: 'Good habits improve your energy levels, as well as reducing daily stress.',
+      extraZh: '好習慣能提升你的精力，同時也能減輕日常壓力。',
+      quiz: {
+        q: 'The new app helps commuters save time, as well as ________ carbon emissions.',
+        options: ['reduce', 'reduced', 'reducing', 'to reducing'],
+        answer: 2,
+        explain: '在句尾作為補充累加時，as well as 視為介系詞片語，後面動詞要加 -ing（reducing）。'
+      }
+    }
+  ];
+
   const ALL_ITEMS = [...VOCAB, ...PHRASES];
   const CATEGORIES = ['全部', '選舉與政局', '兩岸與外交', '輿論與攻防', '風險與變局'];
   const STORAGE_KEY = 'bbc_taipei_coach_mastered_v1';
+  const GRAMMAR_KEY = 'bbc_taipei_coach_grammar_v1';
 
   const state = {
     mode: 'coach',
@@ -1338,6 +1691,8 @@
     quizIdx: 0,
     quizScore: 0,
     quizAnswered: false,
+    grammarIdx: 0,
+    grammarDone: new Set(JSON.parse(localStorage.getItem(GRAMMAR_KEY) || '[]')),
   };
 
   // URL parameter support (e.g. ?word=concede or ?item=fend-off)
@@ -2087,6 +2442,160 @@
     });
   }
 
+
+  function saveGrammarDone() {
+    localStorage.setItem(GRAMMAR_KEY, JSON.stringify([...state.grammarDone]));
+  }
+
+  function renderGrammar() {
+    const prog = el('grammar-progress');
+    if (prog) prog.textContent = `已過關 ${state.grammarDone.size} / ${GRAMMAR.length}`;
+
+    const listEl = el('grammar-list');
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    GRAMMAR.forEach((g, idx) => {
+      const done = state.grammarDone.has(g.id);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'g-item-btn' + (state.grammarIdx === idx ? ' active' : '');
+      btn.innerHTML = `
+        <span class="g-item-top">
+          <span>${idx + 1}. ${g.title}</span>
+          <span>${done ? '✓' : ''}</span>
+        </span>
+        <span class="g-item-sub">${g.formula.split('（')[0]}</span>
+      `;
+      btn.addEventListener('click', () => {
+        state.grammarIdx = idx;
+        renderGrammar();
+        if (window.innerWidth <= 840) {
+          const gc = el('grammar-card');
+          gc && gc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      listEl.appendChild(btn);
+    });
+
+    const g = GRAMMAR[state.grammarIdx];
+    const card = el('grammar-card');
+    card.innerHTML = `
+      <div class="g-head">
+        <div>
+          <span class="cat-tag">${g.badge}</span>
+          <h2>${state.grammarIdx + 1}. ${g.title}</h2>
+        </div>
+        <span class="cat-tag" style="background:${state.grammarDone.has(g.id) ? 'var(--green-soft)' : 'var(--surface-soft)'};color:${state.grammarDone.has(g.id) ? 'var(--green)' : 'var(--muted)'};">
+          ${state.grammarDone.has(g.id) ? '★ 已完成挑戰' : '待挑戰'}
+        </span>
+      </div>
+
+      <div class="g-formula">📐 句型公式：${g.formula}</div>
+
+      <div class="g-section">
+        <div class="g-sec-title">
+          <span>📰 BBC 新聞原句解析</span>
+          <div style="display:flex;gap:6px;">
+            <button id="g-hear-bbc" class="mini-speak" type="button">🔊 活潑朗讀</button>
+            <button id="g-shadow-bbc" class="mini-speak" type="button">🎙️ 帶入跟讀</button>
+          </div>
+        </div>
+        <p class="g-en">${g.bbcEn}</p>
+        <p class="g-zh">${g.bbcZh}</p>
+      </div>
+
+      <div class="g-section">
+        <div class="g-sec-title"><span>💡 白話重點與用法</span></div>
+        <p class="g-explain-text">${g.explain}</p>
+        <div class="g-pitfall">${g.pitfall}</div>
+      </div>
+
+      <div class="g-section">
+        <div class="g-sec-title">
+          <span>✍️ 實用延伸例句（馬上套用）</span>
+          <button id="g-hear-extra" class="mini-speak" type="button">🔊 聽例句</button>
+        </div>
+        <p class="g-en">${g.extraEn}</p>
+        <p class="g-zh">${g.extraZh}</p>
+      </div>
+
+      <div class="g-quiz-box">
+        <div class="g-sec-title" style="margin-bottom:6px;"><span>🎯 即時文法小挑戰</span></div>
+        <p class="g-quiz-q">${g.quiz.q}</p>
+        <div id="g-quiz-opts" class="g-quiz-opts"></div>
+        <div id="g-quiz-fb" class="g-quiz-fb" hidden></div>
+      </div>
+
+      <div class="g-nav-row">
+        <button id="g-prev" class="btn-outline" type="button">‹ 上一個文法</button>
+        <button id="g-next" class="btn-outline active" type="button">下一個文法 ›</button>
+      </div>
+    `;
+
+    el('g-hear-bbc').addEventListener('click', () => speakText(g.bbcPlain));
+    el('g-hear-extra').addEventListener('click', () => speakText(g.extraPlain));
+    el('g-shadow-bbc').addEventListener('click', () => {
+      state.customItem = {
+        id: 'grammar-' + g.id,
+        word: g.bbcPlain,
+        ipa: '',
+        pos: '文法例句跟讀',
+        cat: '關鍵文法跟讀',
+        zh: g.bbcZh,
+        morpheme: g.formula,
+        exampleEn: '',
+        isCustom: true,
+      };
+      state.subtab = 'custom';
+      switchMode('coach');
+      selectItem(state.customItem, false);
+    });
+
+    const optsBox = el('g-quiz-opts');
+    let answered = false;
+    g.quiz.options.forEach((optText, oi) => {
+      const ob = document.createElement('button');
+      ob.type = 'button';
+      ob.className = 'g-opt-btn';
+      ob.textContent = `${String.fromCharCode(65 + oi)}. ${optText}`;
+      ob.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const ok = oi === g.quiz.answer;
+        optsBox.querySelectorAll('button').forEach((b, bi) => {
+          b.disabled = true;
+          if (bi === g.quiz.answer) b.classList.add('correct');
+          else if (bi === oi) b.classList.add('wrong');
+        });
+        const fb = el('g-quiz-fb');
+        fb.hidden = false;
+        fb.innerHTML = `<strong>${ok ? '✅ 太棒了，答對！' : '❌ 正確答案是 ' + String.fromCharCode(65 + g.quiz.answer) + '. ' + g.quiz.options[g.quiz.answer]}</strong><br>${g.quiz.explain}`;
+        if (ok) {
+          playChime('good');
+          state.grammarDone.add(g.id);
+          saveGrammarDone();
+          const p = el('grammar-progress');
+          if (p) p.textContent = `已過關 ${state.grammarDone.size} / ${GRAMMAR.length}`;
+          const curBtn = el('grammar-list').children[state.grammarIdx];
+          if (curBtn) {
+            const spans = curBtn.querySelectorAll('.g-item-top span');
+            if (spans[1]) spans[1].textContent = '✓';
+          }
+        }
+      });
+      optsBox.appendChild(ob);
+    });
+
+    el('g-prev').addEventListener('click', () => {
+      state.grammarIdx = (state.grammarIdx - 1 + GRAMMAR.length) % GRAMMAR.length;
+      renderGrammar();
+    });
+    el('g-next').addEventListener('click', () => {
+      state.grammarIdx = (state.grammarIdx + 1) % GRAMMAR.length;
+      renderGrammar();
+    });
+  }
+
   // Mode Switching
   function switchMode(mode) {
     stopPlayAll();
@@ -2097,6 +2606,7 @@
     });
     el('view-coach').hidden = mode !== 'coach';
     el('view-reader').hidden = mode !== 'reader';
+    el('view-grammar').hidden = mode !== 'grammar';
     el('view-quiz').hidden = mode !== 'quiz';
     if (mode === 'quiz' && state.quizQuestions.length === 0) startQuiz();
   }
@@ -2259,6 +2769,7 @@
   renderSidebar();
   renderCard();
   renderReader();
+  renderGrammar();
 })();
 </script>
 </body>
